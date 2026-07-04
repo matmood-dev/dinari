@@ -364,4 +364,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get november => 'نوفمبر';
   @override
   String get december => 'ديسمبر';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+  @override
+  String get lastMonth => 'الشهر الماضي';
+  @override
+  String get spendingSummary => 'ملخص الإنفاق';
+  @override
+  String get topCategories => 'أعلى الفئات';
+  @override
+  String get noSpendingYet => 'لا يوجد إنفاق بعد';
+  @override
+  String get savingsRate => 'معدل التوفير';
+  @override
+  String get monthlyTrend => 'الاتجاه الشهري';
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+  @override
+  String get quickOverview => 'نظرة عامة سريعة';
+  @override
+  String get totalThisMonth => 'الإجمالي هذا الشهر';
+  @override
+  String get totalLastMonth => 'الإجمالي الشهر الماضي';
+  @override
+  String get comparedToLastMonth => 'مقارنة بالشهر الماضي';
+  @override
+  String get noIncomeYet => 'لا يوجد دخل بعد';
 }

@@ -212,6 +212,20 @@ abstract class AppLocalizations {
   String get october;
   String get november;
   String get december;
+
+  String get thisMonth;
+  String get lastMonth;
+  String get spendingSummary;
+  String get topCategories;
+  String get noSpendingYet;
+  String get savingsRate;
+  String get monthlyTrend;
+  String get thisWeek;
+  String get quickOverview;
+  String get totalThisMonth;
+  String get totalLastMonth;
+  String get comparedToLastMonth;
+  String get noIncomeYet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -364,4 +364,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get november => 'Nov';
   @override
   String get december => 'Dec';
+
+  @override
+  String get thisMonth => 'This Month';
+  @override
+  String get lastMonth => 'Last Month';
+  @override
+  String get spendingSummary => 'Spending Summary';
+  @override
+  String get topCategories => 'Top Categories';
+  @override
+  String get noSpendingYet => 'No spending yet';
+  @override
+  String get savingsRate => 'Savings Rate';
+  @override
+  String get monthlyTrend => 'Monthly Trend';
+  @override
+  String get thisWeek => 'This Week';
+  @override
+  String get quickOverview => 'Quick Overview';
+  @override
+  String get totalThisMonth => 'Total This Month';
+  @override
+  String get totalLastMonth => 'Total Last Month';
+  @override
+  String get comparedToLastMonth => 'Compared to last month';
+  @override
+  String get noIncomeYet => 'No income yet';
 }
