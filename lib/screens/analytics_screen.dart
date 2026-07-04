@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
+import '../widgets/responsive_layout.dart';
 import '../l10n/app_localizations.dart';
 
 class AnalyticsScreen extends StatelessWidget {
@@ -12,6 +13,8 @@ class AnalyticsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isWeb = !ResponsiveLayout.isMobile(context);
+
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
@@ -23,28 +26,30 @@ class AnalyticsScreen extends StatelessWidget {
               );
             }
 
-            return SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
+            final content = SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(20, isWeb ? 24 : 20, 20, isWeb ? 24 : 120),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.analytics,
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.textPrimary(context),
+                  if (!isWeb) ...[
+                    Text(
+                      l10n.analytics,
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.textPrimary(context),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.yourFinancialInsights,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppTheme.textSecondary(context),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.yourFinancialInsights,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppTheme.textSecondary(context),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
+                    const SizedBox(height: 24),
+                  ],
                   _buildPeriodSelector(context, l10n),
                   const SizedBox(height: 24),
                   _buildSpendingOverview(context, provider, l10n),
@@ -55,6 +60,17 @@ class AnalyticsScreen extends StatelessWidget {
                 ],
               ),
             );
+
+            if (isWeb) {
+              return Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: ResponsiveLayout.contentMaxWidth(context)),
+                  child: content,
+                ),
+              );
+            }
+
+            return content;
           },
         ),
       ),

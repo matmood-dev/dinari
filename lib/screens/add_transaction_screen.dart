@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
+import '../widgets/responsive_layout.dart';
 import '../l10n/app_localizations.dart';
 
 class AddTransactionScreen extends StatefulWidget {
@@ -133,24 +134,28 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     final currency = context.watch<CurrencyProvider>().symbol;
     final l10n = AppLocalizations.of(context);
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
+    final isWeb = !ResponsiveLayout.isMobile(context);
 
     return Container(
-      height: MediaQuery.of(context).size.height * 0.92,
+      height: isWeb ? 700 : MediaQuery.of(context).size.height * 0.92,
       decoration: BoxDecoration(
         color: AppTheme.background(context),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: isWeb
+            ? BorderRadius.circular(20)
+            : const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Column(
         children: [
-          Container(
-            width: 40,
-            height: 4,
-            margin: const EdgeInsets.only(top: 12),
-            decoration: BoxDecoration(
-              color: AppTheme.textTertiary(context),
-              borderRadius: BorderRadius.circular(2),
+          if (!isWeb)
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.only(top: 12),
+              decoration: BoxDecoration(
+                color: AppTheme.textTertiary(context),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
           AppBar(
             backgroundColor: AppTheme.background(context),
             elevation: 0,

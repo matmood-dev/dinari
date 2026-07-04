@@ -5,6 +5,7 @@ import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
 import '../widgets/transaction_tile.dart';
+import '../widgets/responsive_layout.dart';
 import '../l10n/app_localizations.dart';
 
 class TransactionsScreen extends StatefulWidget {
@@ -57,6 +58,8 @@ class _TransactionsScreenState extends State<TransactionsScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isWeb = !ResponsiveLayout.isMobile(context);
+
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
@@ -70,9 +73,9 @@ class _TransactionsScreenState extends State<TransactionsScreen>
 
             final allFiltered = _filterByDate(provider.transactions);
 
-            return Column(
+            final content = Column(
               children: [
-                _buildHeader(context, l10n),
+                if (!isWeb) _buildHeader(context, l10n),
                 _buildDateFilter(context, l10n, provider.transactions),
                 _buildSummary(context, l10n, allFiltered),
                 Expanded(
@@ -99,6 +102,20 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                 ),
               ],
             );
+
+            if (isWeb) {
+              return Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: ResponsiveLayout.contentMaxWidth(context)),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: content,
+                  ),
+                ),
+              );
+            }
+
+            return content;
           },
         ),
       ),

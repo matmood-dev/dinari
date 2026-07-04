@@ -6,6 +6,7 @@ import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
 import '../widgets/transaction_tile.dart';
+import '../widgets/responsive_layout.dart';
 import '../l10n/app_localizations.dart';
 import 'notifications_screen.dart';
 
@@ -15,6 +16,8 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isWeb = !ResponsiveLayout.isMobile(context);
+
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
@@ -26,18 +29,18 @@ class DashboardScreen extends StatelessWidget {
               );
             }
 
-            return RefreshIndicator(
+            final content = RefreshIndicator(
               color: AppColors.accent,
               backgroundColor: AppTheme.surface(context),
               onRefresh: () => provider.loadTransactions(),
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 140),
+                padding: EdgeInsets.fromLTRB(20, isWeb ? 24 : 16, 20, isWeb ? 24 : 140),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(context, l10n),
-                    const SizedBox(height: 24),
+                    if (!isWeb) _buildHeader(context, l10n),
+                    if (!isWeb) const SizedBox(height: 24),
                     _buildBalanceCard(context, l10n, provider, currency.symbol),
                     const SizedBox(height: 20),
                     _buildQuickStats(context, l10n, provider, currency.symbol),
@@ -49,6 +52,17 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ),
             );
+
+            if (isWeb) {
+              return Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: ResponsiveLayout.contentMaxWidth(context)),
+                  child: content,
+                ),
+              );
+            }
+
+            return content;
           },
         ),
       ),

@@ -15,8 +15,12 @@ import 'screens/transactions_screen.dart';
 import 'screens/analytics_screen.dart';
 import 'screens/add_transaction_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/notifications_screen.dart';
 import 'screens/auth_wrapper.dart';
 import 'widgets/floating_nav_bar.dart';
+import 'widgets/responsive_layout.dart';
+import 'widgets/web_sidebar.dart';
+import 'widgets/web_top_bar.dart';
 
 const String supabaseUrl = 'https://bbgowivpxgihctyiytpm.supabase.co';
 const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJiZ293aXZweGdpaGN0eWl5dHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNjUxMjgsImV4cCI6MjA5ODc0MTEyOH0.ilBf-BVkzCqcz8VQwVshedc63tyUB7lp_1NeyHEhYM8';
@@ -100,6 +104,8 @@ class _HomeScreenState extends State<HomeScreen> {
     const SettingsScreen(),
   ];
 
+  final List<String> _screenTitles = ['Dashboard', 'Transactions', 'Analytics', 'Settings'];
+
   @override
   void initState() {
     super.initState();
@@ -117,16 +123,43 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showAddTransaction() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => const AddTransactionScreen(),
-    );
+    if (ResponsiveLayout.isMobile(context)) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) => const AddTransactionScreen(),
+      );
+    } else {
+      showDialog(
+        context: context,
+        builder: (context) => Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(20),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 500, maxHeight: 700),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: const AddTransactionScreen(),
+            ),
+          ),
+        ),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return ResponsiveLayout(
+      mobile: _buildMobileLayout(context),
+      tablet: _buildWebLayout(context, l10n, isCollapsed: true),
+      desktop: _buildWebLayout(context, l10n, isCollapsed: false),
+    );
+  }
+
+  Widget _buildMobileLayout(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -146,14 +179,48 @@ class _HomeScreenState extends State<HomeScreen> {
           Positioned(
             bottom: bottomPadding + 13,
             right: 28,
-            child: _buildAddButton(isDark),
+            child: _buildMobileAddButton(isDark),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildAddButton(bool isDark) {
+  Widget _buildWebLayout(BuildContext context, AppLocalizations l10n, {required bool isCollapsed}) {
+    return Scaffold(
+      backgroundColor: AppTheme.background(context),
+      body: Row(
+        children: [
+          WebSidebar(
+            currentIndex: _currentIndex,
+            onTap: _onTap,
+            onAddTransaction: _showAddTransaction,
+            isCollapsed: isCollapsed,
+          ),
+          Expanded(
+            child: Column(
+              children: [
+                WebTopBar(
+                  title: _screenTitles[_currentIndex],
+                  onNotificationsTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                    );
+                  },
+                ),
+                Expanded(
+                  child: _screens[_currentIndex],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileAddButton(bool isDark) {
     return GestureDetector(
       onTap: _showAddTransaction,
       child: Container(

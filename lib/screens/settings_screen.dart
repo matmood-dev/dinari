@@ -7,6 +7,7 @@ import '../providers/locale_provider.dart';
 import '../providers/transaction_provider.dart';
 import '../services/auth_service.dart';
 import '../services/backup_service.dart';
+import '../widgets/responsive_layout.dart';
 import '../l10n/app_localizations.dart';
 import 'profile_screen.dart';
 import 'security_screen.dart';
@@ -63,165 +64,183 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final currencyProvider = context.watch<CurrencyProvider>();
     final localeProvider = context.watch<LocaleProvider>();
     final isDark = themeProvider.isDark;
+    final isWeb = !ResponsiveLayout.isMobile(context);
 
     final userName = _profile?['full_name'] ?? l10n.user;
     final userEmail = _profile?['email'] ?? authService.currentUser?.email ?? '';
 
     return Scaffold(
       backgroundColor: AppTheme.background(context),
-      appBar: AppBar(
-        backgroundColor: AppTheme.background(context),
-        elevation: 0,
-        title: Text(
-          l10n.settings,
-          style: TextStyle(
-            color: AppTheme.textPrimary(context),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppTheme.card(context),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: AppTheme.border(context),
-                  width: 1,
+      appBar: isWeb
+          ? null
+          : AppBar(
+              backgroundColor: AppTheme.background(context),
+              elevation: 0,
+              title: Text(
+                l10n.settings,
+                style: TextStyle(
+                  color: AppTheme.textPrimary(context),
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      color: AppColors.accent,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Center(
-                      child: Text(
-                        userName.isNotEmpty ? userName[0].toUpperCase() : l10n.user[0],
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
+              centerTitle: true,
+            ),
+      body: _buildBody(context, l10n, themeProvider, authService, currencyProvider, localeProvider, isDark, userName, userEmail, isWeb),
+    );
+  }
+
+  Widget _buildBody(BuildContext context, AppLocalizations l10n, ThemeProvider themeProvider, AuthService authService, CurrencyProvider currencyProvider, LocaleProvider localeProvider, bool isDark, String userName, String userEmail, bool isWeb) {
+    final content = SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(20, isWeb ? 24 : 20, 20, isWeb ? 24 : 120),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppTheme.card(context),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: AppTheme.border(context),
+                width: 1,
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    color: AppColors.accent,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Center(
+                    child: Text(
+                      userName.isNotEmpty ? userName[0].toUpperCase() : l10n.user[0],
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          userName,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.textPrimary(context),
-                          ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        userName,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary(context),
                         ),
-                        Text(
-                          userEmail,
-                          style: TextStyle(
-                            color: AppTheme.textSecondary(context),
-                          ),
+                      ),
+                      Text(
+                        userEmail,
+                        style: TextStyle(
+                          color: AppTheme.textSecondary(context),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    color: AppTheme.textTertiary(context),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            _buildSection(
-              context,
-              l10n.account,
-              [
-                _buildNavigableItem(
-                    context, Icons.person_outline, l10n.profile, l10n.editYourProfile,
-                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()))),
-                _buildNavigableItem(
-                    context, Icons.lock_outline, l10n.security, l10n.changePassword,
-                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SecurityScreen()))),
-                _buildNavigableItem(context, Icons.notifications_outlined,
-                    l10n.notifications, l10n.comingSoon,
-                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()))),
+                ),
+                Icon(
+                  Icons.chevron_right,
+                  color: AppTheme.textTertiary(context),
+                ),
               ],
             ),
-            const SizedBox(height: 16),
-            _buildSection(
-              context,
-              l10n.preferences,
-              [
-                _buildCurrencyPicker(context, currencyProvider),
-                _buildDarkModeToggle(context, isDark, themeProvider),
-                _buildLanguagePicker(context, localeProvider),
-              ],
-            ),
-            const SizedBox(height: 16),
-            _buildSection(
-              context,
-              l10n.data,
-              [
-                _buildNavigableItem(
-                    context, Icons.download, l10n.exportData, l10n.downloadCsv,
-                    () => _handleExport(context)),
-                _buildNavigableItem(
-                    context, Icons.backup, l10n.backup,
-                    _backupInfo != null
-                        ? '${l10n.cloudBackup} (${_formatDate(_backupInfo!.lastBackup)})'
-                        : l10n.cloudBackup,
-                    () => _handleBackup(context)),
-                _buildNavigableItem(context, Icons.restore, l10n.restore,
-                    l10n.restoreFromBackup, () => _handleRestore(context)),
-              ],
-            ),
-            const SizedBox(height: 16),
-            _buildSection(
-              context,
-              l10n.about,
-              [
-                _buildSettingItem(context, Icons.info_outline,
-                    l10n.aboutDinari, l10n.version),
-                _buildSettingItem(
-                    context, Icons.star_outline, l10n.rateApp, l10n.leaveReview),
-                _buildSettingItem(
-                    context, Icons.help_outline, l10n.helpSupport, l10n.getHelp),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Center(
-              child: TextButton(
-                onPressed: () async {
-                  await authService.signOut();
-                },
-                child: Text(
-                  l10n.signOut,
-                  style: const TextStyle(
-                    color: AppColors.expense,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+          ),
+          const SizedBox(height: 24),
+          _buildSection(
+            context,
+            l10n.account,
+            [
+              _buildNavigableItem(
+                  context, Icons.person_outline, l10n.profile, l10n.editYourProfile,
+                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()))),
+              _buildNavigableItem(
+                  context, Icons.lock_outline, l10n.security, l10n.changePassword,
+                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SecurityScreen()))),
+              _buildNavigableItem(context, Icons.notifications_outlined,
+                  l10n.notifications, l10n.comingSoon,
+                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()))),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _buildSection(
+            context,
+            l10n.preferences,
+            [
+              _buildCurrencyPicker(context, currencyProvider),
+              _buildDarkModeToggle(context, isDark, themeProvider),
+              _buildLanguagePicker(context, localeProvider),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _buildSection(
+            context,
+            l10n.data,
+            [
+              _buildNavigableItem(
+                  context, Icons.download, l10n.exportData, l10n.downloadCsv,
+                  () => _handleExport(context)),
+              _buildNavigableItem(
+                  context, Icons.backup, l10n.backup,
+                  _backupInfo != null
+                      ? '${l10n.cloudBackup} (${_formatDate(_backupInfo!.lastBackup)})'
+                      : l10n.cloudBackup,
+                  () => _handleBackup(context)),
+              _buildNavigableItem(context, Icons.restore, l10n.restore,
+                  l10n.restoreFromBackup, () => _handleRestore(context)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _buildSection(
+            context,
+            l10n.about,
+            [
+              _buildSettingItem(context, Icons.info_outline,
+                  l10n.aboutDinari, l10n.version),
+              _buildSettingItem(
+                  context, Icons.star_outline, l10n.rateApp, l10n.leaveReview),
+              _buildSettingItem(
+                  context, Icons.help_outline, l10n.helpSupport, l10n.getHelp),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Center(
+            child: TextButton(
+              onPressed: () async {
+                await authService.signOut();
+              },
+              child: Text(
+                l10n.signOut,
+                style: const TextStyle(
+                  color: AppColors.expense,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+
+    if (isWeb) {
+      return Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: ResponsiveLayout.contentMaxWidth(context)),
+          child: content,
+        ),
+      );
+    }
+
+    return content;
   }
 
   Widget _buildSection(BuildContext context, String title, List<Widget> items) {
