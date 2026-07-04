@@ -199,6 +199,19 @@ abstract class AppLocalizations {
   String get categorySavingsInvestments;
   String get categoryGiftsDonations;
   String get categoryMiscellaneous;
+
+  String get january;
+  String get february;
+  String get march;
+  String get april;
+  String get may;
+  String get june;
+  String get july;
+  String get august;
+  String get september;
+  String get october;
+  String get november;
+  String get december;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

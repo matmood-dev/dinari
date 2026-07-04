@@ -339,4 +339,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryGiftsDonations => 'الهبات والتبرعات';
   @override
   String get categoryMiscellaneous => 'متنوع';
+
+  @override
+  String get january => 'يناير';
+  @override
+  String get february => 'فبراير';
+  @override
+  String get march => 'مارس';
+  @override
+  String get april => 'أبريل';
+  @override
+  String get may => 'مايو';
+  @override
+  String get june => 'يونيو';
+  @override
+  String get july => 'يوليو';
+  @override
+  String get august => 'أغسطس';
+  @override
+  String get september => 'سبتمبر';
+  @override
+  String get october => 'أكتوبر';
+  @override
+  String get november => 'نوفمبر';
+  @override
+  String get december => 'ديسمبر';
 }

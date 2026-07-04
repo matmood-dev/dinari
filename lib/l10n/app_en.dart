@@ -339,4 +339,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryGiftsDonations => 'Gifts & Donations';
   @override
   String get categoryMiscellaneous => 'Miscellaneous';
+
+  @override
+  String get january => 'Jan';
+  @override
+  String get february => 'Feb';
+  @override
+  String get march => 'Mar';
+  @override
+  String get april => 'Apr';
+  @override
+  String get may => 'May';
+  @override
+  String get june => 'Jun';
+  @override
+  String get july => 'Jul';
+  @override
+  String get august => 'Aug';
+  @override
+  String get september => 'Sep';
+  @override
+  String get october => 'Oct';
+  @override
+  String get november => 'Nov';
+  @override
+  String get december => 'Dec';
 }

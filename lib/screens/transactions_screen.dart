@@ -17,17 +17,41 @@ class TransactionsScreen extends StatefulWidget {
 class _TransactionsScreenState extends State<TransactionsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  int? _selectedYear;
+  int? _selectedMonth;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    final now = DateTime.now();
+    _selectedYear = now.year;
+    _selectedMonth = now.month;
   }
 
   @override
   void dispose() {
     _tabController.dispose();
     super.dispose();
+  }
+
+  List<Transaction> _filterByDate(List<Transaction> transactions) {
+    return transactions.where((t) {
+      if (_selectedYear != null && t.date.year != _selectedYear) return false;
+      if (_selectedMonth != null && t.date.month != _selectedMonth) return false;
+      return true;
+    }).toList();
+  }
+
+  Set<int> _availableYears(List<Transaction> transactions) {
+    return transactions.map((t) => t.date.year).toSet();
+  }
+
+  Set<int> _availableMonths(List<Transaction> transactions) {
+    return transactions
+        .where((t) => _selectedYear == null || t.date.year == _selectedYear)
+        .map((t) => t.date.month)
+        .toSet();
   }
 
   @override
@@ -44,17 +68,32 @@ class _TransactionsScreenState extends State<TransactionsScreen>
               );
             }
 
+            final allFiltered = _filterByDate(provider.transactions);
+
             return Column(
               children: [
-                _buildHeader(context, l10n, provider),
-                _buildSummary(context, l10n, provider),
+                _buildHeader(context, l10n),
+                _buildDateFilter(context, l10n, provider.transactions),
+                _buildSummary(context, l10n, allFiltered),
                 Expanded(
                   child: TabBarView(
                     controller: _tabController,
                     children: [
-                      _buildTransactionList(context, provider.transactions, provider),
-                      _buildTransactionList(context, provider.incomeTransactions, provider),
-                      _buildTransactionList(context, provider.expenseTransactions, provider),
+                      _buildTransactionList(
+                        context,
+                        allFiltered,
+                        provider,
+                      ),
+                      _buildTransactionList(
+                        context,
+                        allFiltered.where((t) => t.type == TransactionType.income).toList(),
+                        provider,
+                      ),
+                      _buildTransactionList(
+                        context,
+                        allFiltered.where((t) => t.type == TransactionType.expense).toList(),
+                        provider,
+                      ),
                     ],
                   ),
                 ),
@@ -66,7 +105,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
     );
   }
 
-  Widget _buildHeader(BuildContext context, AppLocalizations l10n, TransactionProvider provider) {
+  Widget _buildHeader(BuildContext context, AppLocalizations l10n) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: Column(
@@ -112,14 +151,148 @@ class _TransactionsScreenState extends State<TransactionsScreen>
     );
   }
 
-  Widget _buildSummary(BuildContext context, AppLocalizations l10n, TransactionProvider provider) {
+  Widget _buildDateFilter(BuildContext context, AppLocalizations l10n, List<Transaction> allTransactions) {
+    final availableYears = _availableYears(allTransactions).toList()..sort((a, b) => b.compareTo(a));
+    final availableMonths = _availableMonths(allTransactions).toList()..sort();
+
+    final monthNames = [
+      '', l10n.january, l10n.february, l10n.march, l10n.april,
+      l10n.may, l10n.june, l10n.july, l10n.august,
+      l10n.september, l10n.october, l10n.november, l10n.december,
+    ];
+
+    return SizedBox(
+      height: 96,
+      child: Column(
+        children: [
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 32,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: availableYears.length + 1,
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  final isSelected = _selectedYear == null;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(l10n.all),
+                      selected: isSelected,
+                      onSelected: (_) => setState(() => _selectedYear = null),
+                      selectedColor: AppColors.accent,
+                      backgroundColor: AppTheme.surface(context),
+                      labelStyle: TextStyle(
+                        color: isSelected ? Colors.black : AppTheme.textSecondary(context),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                      side: BorderSide(
+                        color: isSelected ? AppColors.accent : AppTheme.border(context),
+                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      showCheckmark: false,
+                    ),
+                  );
+                }
+                final year = availableYears[index - 1];
+                final isSelected = _selectedYear == year;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text('$year'),
+                    selected: isSelected,
+                    onSelected: (_) => setState(() {
+                      _selectedYear = isSelected ? null : year;
+                      _selectedMonth = null;
+                    }),
+                    selectedColor: AppColors.accent,
+                    backgroundColor: AppTheme.surface(context),
+                    labelStyle: TextStyle(
+                      color: isSelected ? Colors.black : AppTheme.textSecondary(context),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                    side: BorderSide(
+                      color: isSelected ? AppColors.accent : AppTheme.border(context),
+                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    showCheckmark: false,
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 32,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: availableMonths.length + 1,
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  final isSelected = _selectedMonth == null;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(l10n.all),
+                      selected: isSelected,
+                      onSelected: (_) => setState(() => _selectedMonth = null),
+                      selectedColor: AppColors.accent,
+                      backgroundColor: AppTheme.surface(context),
+                      labelStyle: TextStyle(
+                        color: isSelected ? Colors.black : AppTheme.textSecondary(context),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                      side: BorderSide(
+                        color: isSelected ? AppColors.accent : AppTheme.border(context),
+                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      showCheckmark: false,
+                    ),
+                  );
+                }
+                final month = availableMonths[index - 1];
+                final isSelected = _selectedMonth == month;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(monthNames[month]),
+                    selected: isSelected,
+                    onSelected: (_) => setState(() => _selectedMonth = isSelected ? null : month),
+                    selectedColor: AppColors.accent,
+                    backgroundColor: AppTheme.surface(context),
+                    labelStyle: TextStyle(
+                      color: isSelected ? Colors.black : AppTheme.textSecondary(context),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                    side: BorderSide(
+                      color: isSelected ? AppColors.accent : AppTheme.border(context),
+                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    showCheckmark: false,
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSummary(BuildContext context, AppLocalizations l10n, List<Transaction> filtered) {
     final currency = context.watch<CurrencyProvider>().symbol;
-    final income = provider.totalIncome;
-    final expense = provider.totalExpense;
-    final balance = provider.totalBalance;
+    final income = filtered.where((t) => t.type == TransactionType.income).fold(0.0, (s, t) => s + t.amount);
+    final expense = filtered.where((t) => t.type == TransactionType.expense).fold(0.0, (s, t) => s + t.amount);
+    final balance = income - expense;
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 8),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -144,11 +317,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
               Icons.arrow_downward_rounded,
             ),
           ),
-          Container(
-            width: 1,
-            height: 40,
-            color: AppTheme.border(context),
-          ),
+          Container(width: 1, height: 40, color: AppTheme.border(context)),
           Expanded(
             child: _buildSummaryItem(
               context,
@@ -158,11 +327,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
               Icons.arrow_upward_rounded,
             ),
           ),
-          Container(
-            width: 1,
-            height: 40,
-            color: AppTheme.border(context),
-          ),
+          Container(width: 1, height: 40, color: AppTheme.border(context)),
           Expanded(
             child: _buildSummaryItem(
               context,
