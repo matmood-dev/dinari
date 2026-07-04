@@ -8,6 +8,7 @@ create table public.profiles (
   email text not null default '',
   avatar_url text,
   currency text not null default 'BHD',
+  theme_mode text not null default 'dark',
   created_at timestamptz not null default now()
 );
 
