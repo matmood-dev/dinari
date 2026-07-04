@@ -5,12 +5,14 @@ import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/transaction_tile.dart';
+import '../l10n/app_localizations.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
@@ -34,7 +36,7 @@ class DashboardScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Good ${_getGreeting()}',
+                            _getGreeting(l10n),
                             style: TextStyle(
                               fontSize: 14,
                               color: AppTheme.textSecondary(context),
@@ -42,7 +44,7 @@ class DashboardScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Dinari',
+                            l10n.appName,
                             style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
@@ -85,7 +87,7 @@ class DashboardScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Total Balance',
+                          l10n.totalBalance,
                           style: TextStyle(
                             color: AppTheme.textSecondary(context),
                             fontSize: 14,
@@ -105,14 +107,14 @@ class DashboardScreen extends StatelessWidget {
                           children: [
                             _buildBalanceItem(
                               context,
-                              'Income',
+                              l10n.income,
                               '${currency.symbol} ${provider.totalIncome.toStringAsFixed(2)}',
                               Icons.arrow_downward,
                             ),
                             const SizedBox(width: 40),
                             _buildBalanceItem(
                               context,
-                              'Expenses',
+                              l10n.expenses,
                               '${currency.symbol} ${provider.totalExpense.toStringAsFixed(2)}',
                               Icons.arrow_upward,
                             ),
@@ -126,7 +128,7 @@ class DashboardScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: SummaryCard(
-                          title: 'Income',
+                          title: l10n.income,
                           amount: '${currency.symbol} ${provider.totalIncome.toStringAsFixed(2)}',
                           icon: Icons.arrow_downward,
                           color: AppColors.income,
@@ -135,7 +137,7 @@ class DashboardScreen extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: SummaryCard(
-                          title: 'Expenses',
+                          title: l10n.expenses,
                           amount: '${currency.symbol} ${provider.totalExpense.toStringAsFixed(2)}',
                           icon: Icons.arrow_upward,
                           color: AppColors.expense,
@@ -148,7 +150,7 @@ class DashboardScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Recent Transactions',
+                        l10n.recentTransactions,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -157,9 +159,9 @@ class DashboardScreen extends StatelessWidget {
                       ),
                       TextButton(
                         onPressed: () {},
-                        child: const Text(
-                          'See All',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.seeAll,
+                          style: const TextStyle(
                             color: AppColors.accent,
                             fontWeight: FontWeight.w600,
                           ),
@@ -181,7 +183,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'No transactions yet',
+                              l10n.noTransactionsYet,
                               style: TextStyle(
                                 fontSize: 16,
                                 color: AppTheme.textTertiary(context),
@@ -189,7 +191,7 @@ class DashboardScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Tap + to add your first transaction',
+                              l10n.tapToAddFirst,
                               style: TextStyle(
                                 fontSize: 14,
                                 color: AppTheme.textTertiary(context),
@@ -255,10 +257,10 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  String _getGreeting() {
+  String _getGreeting(AppLocalizations l10n) {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Morning';
-    if (hour < 17) return 'Afternoon';
-    return 'Evening';
+    if (hour < 12) return l10n.greetingMorning;
+    if (hour < 17) return l10n.greetingAfternoon;
+    return l10n.greetingEvening;
   }
 }

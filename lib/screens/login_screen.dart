@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../services/auth_service.dart';
+import '../l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   final VoidCallback onToggleToRegister;
@@ -43,10 +44,11 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
           _errorMessage = e.toString().contains('Invalid login credentials')
-              ? 'Invalid email or password'
-              : 'An error occurred. Please try again.';
+              ? l10n.invalidEmailOrPassword
+              : l10n.errorOccurred;
         });
       }
     } finally {
@@ -58,6 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
@@ -70,7 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const SizedBox(height: 80),
                 Text(
-                  'Welcome Back',
+                  l10n.welcomeBack,
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,
@@ -80,7 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Sign in to your account',
+                  l10n.signInToAccount,
                   style: TextStyle(
                     fontSize: 16,
                     color: AppTheme.textSecondary(context),
@@ -89,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 48),
                 Text(
-                  'Email',
+                  l10n.email,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -102,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                   style: TextStyle(color: AppTheme.textPrimary(context)),
                   decoration: InputDecoration(
-                    hintText: 'Enter your email',
+                    hintText: l10n.enterEmail,
                     hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                     prefixIcon: Icon(Icons.email_outlined, color: AppTheme.textTertiary(context)),
                     filled: true,
@@ -121,14 +124,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'Email is required';
-                    if (!value.contains('@')) return 'Enter a valid email';
+                    if (value == null || value.isEmpty) return l10n.emailRequired;
+                    if (!value.contains('@')) return l10n.enterValidEmail;
                     return null;
                   },
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Password',
+                  l10n.password,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -141,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   obscureText: _obscurePassword,
                   style: TextStyle(color: AppTheme.textPrimary(context)),
                   decoration: InputDecoration(
-                    hintText: 'Enter your password',
+                    hintText: l10n.enterPassword,
                     hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                     prefixIcon: Icon(Icons.lock_outline, color: AppTheme.textTertiary(context)),
                     suffixIcon: IconButton(
@@ -167,8 +170,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'Password is required';
-                    if (value.length < 6) return 'Password must be at least 6 characters';
+                    if (value == null || value.isEmpty) return l10n.passwordRequired;
+                    if (value.length < 6) return l10n.passwordMinLength;
                     return null;
                   },
                 ),
@@ -209,9 +212,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: Colors.black,
                             ),
                           )
-                        : const Text(
-                            'Sign In',
-                            style: TextStyle(
+                        : Text(
+                            l10n.signIn,
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                             ),
@@ -223,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Don't have an account? ",
+                      l10n.dontHaveAccount,
                       style: TextStyle(
                         color: AppTheme.textSecondary(context),
                         fontSize: 14,
@@ -231,9 +234,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     GestureDetector(
                       onTap: widget.onToggleToRegister,
-                      child: const Text(
-                        'Sign Up',
-                        style: TextStyle(
+                      child: Text(
+                        l10n.signUp,
+                        style: const TextStyle(
                           color: AppColors.accent,
                           fontWeight: FontWeight.w600,
                           fontSize: 14,

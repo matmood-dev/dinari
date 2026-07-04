@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class FloatingNavBar extends StatelessWidget {
   final int currentIndex;
@@ -15,6 +16,7 @@ class FloatingNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 90, 0),
@@ -36,14 +38,17 @@ class FloatingNavBar extends StatelessWidget {
                 width: 1,
               ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildNavItem(context, 0, Icons.dashboard_outlined, Icons.dashboard, 'Dashboard'),
-                _buildNavItem(context, 1, Icons.receipt_long_outlined, Icons.receipt_long, 'Transactions'),
-                _buildNavItem(context, 2, Icons.analytics_outlined, Icons.analytics, 'Analytics'),
-                _buildNavItem(context, 3, Icons.settings_outlined, Icons.settings, 'Settings'),
-              ],
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildNavItem(context, 0, Icons.dashboard_outlined, Icons.dashboard, l10n.navDashboard),
+                  _buildNavItem(context, 1, Icons.receipt_long_outlined, Icons.receipt_long, l10n.navTransactions),
+                  _buildNavItem(context, 2, Icons.analytics_outlined, Icons.analytics, l10n.navAnalytics),
+                  _buildNavItem(context, 3, Icons.settings_outlined, Icons.settings, l10n.navSettings),
+                ],
+              ),
             ),
           ),
         ),

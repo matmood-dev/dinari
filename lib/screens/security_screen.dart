@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../services/auth_service.dart';
+import '../l10n/app_localizations.dart';
 
 class SecurityScreen extends StatefulWidget {
   const SecurityScreen({super.key});
@@ -46,8 +47,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
         newPassword: _newPasswordController.text,
       );
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
-          _successMessage = 'Password updated successfully';
+          _successMessage = l10n.passwordUpdated;
           _isSaving = false;
         });
         _currentPasswordController.clear();
@@ -56,10 +58,11 @@ class _SecurityScreenState extends State<SecurityScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
           _errorMessage = e.toString().contains('Invalid')
-              ? 'Current password is incorrect'
-              : 'Failed to update password. Please try again.';
+              ? l10n.currentPasswordIncorrect
+              : l10n.failedToUpdatePassword;
           _isSaving = false;
         });
       }
@@ -68,6 +71,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       appBar: AppBar(
@@ -78,7 +82,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Security',
+          l10n.securityTitle,
           style: TextStyle(
             color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
@@ -116,7 +120,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Change Password',
+                            l10n.changePasswordTitle,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -125,7 +129,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Update your password regularly to keep your account secure',
+                            l10n.updatePasswordRegularly,
                             style: TextStyle(
                               fontSize: 12,
                               color: AppTheme.textTertiary(context),
@@ -139,7 +143,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
               ),
               const SizedBox(height: 32),
               Text(
-                'Current Password',
+                l10n.currentPassword,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -152,7 +156,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 obscureText: _obscureCurrent,
                 style: TextStyle(color: AppTheme.textPrimary(context)),
                 decoration: InputDecoration(
-                  hintText: 'Enter current password',
+                  hintText: l10n.enterCurrentPassword,
                   hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                   prefixIcon: Icon(Icons.lock_outline, color: AppTheme.textTertiary(context)),
                   suffixIcon: IconButton(
@@ -178,13 +182,13 @@ class _SecurityScreenState extends State<SecurityScreen> {
                   ),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) return 'Current password is required';
+                  if (value == null || value.isEmpty) return l10n.currentPasswordRequired;
                   return null;
                 },
               ),
               const SizedBox(height: 20),
               Text(
-                'New Password',
+                l10n.newPassword,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -197,7 +201,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 obscureText: _obscureNew,
                 style: TextStyle(color: AppTheme.textPrimary(context)),
                 decoration: InputDecoration(
-                  hintText: 'Enter new password',
+                  hintText: l10n.enterNewPassword,
                   hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                   prefixIcon: Icon(Icons.lock_reset, color: AppTheme.textTertiary(context)),
                   suffixIcon: IconButton(
@@ -223,14 +227,14 @@ class _SecurityScreenState extends State<SecurityScreen> {
                   ),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) return 'New password is required';
-                  if (value.length < 6) return 'Password must be at least 6 characters';
+                  if (value == null || value.isEmpty) return l10n.newPasswordRequired;
+                  if (value.length < 6) return l10n.passwordMinLength;
                   return null;
                 },
               ),
               const SizedBox(height: 20),
               Text(
-                'Confirm New Password',
+                l10n.confirmNewPassword,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -243,7 +247,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 obscureText: _obscureConfirm,
                 style: TextStyle(color: AppTheme.textPrimary(context)),
                 decoration: InputDecoration(
-                  hintText: 'Confirm new password',
+                  hintText: l10n.confirmNewPasswordHint,
                   hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                   prefixIcon: Icon(Icons.lock_reset, color: AppTheme.textTertiary(context)),
                   suffixIcon: IconButton(
@@ -269,8 +273,8 @@ class _SecurityScreenState extends State<SecurityScreen> {
                   ),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) return 'Please confirm your password';
-                  if (value != _newPasswordController.text) return 'Passwords do not match';
+                  if (value == null || value.isEmpty) return l10n.pleaseConfirmNewPassword;
+                  if (value != _newPasswordController.text) return l10n.passwordsDoNotMatch;
                   return null;
                 },
               ),
@@ -337,9 +341,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
                             color: Colors.black,
                           ),
                         )
-                      : const Text(
-                          'Update Password',
-                          style: TextStyle(
+                      : Text(
+                          l10n.updatePassword,
+                          style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
                           ),

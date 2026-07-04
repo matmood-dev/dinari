@@ -4,12 +4,14 @@ import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
+import '../l10n/app_localizations.dart';
 
 class AnalyticsScreen extends StatelessWidget {
   const AnalyticsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
@@ -27,7 +29,7 @@ class AnalyticsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Analytics',
+                    l10n.analytics,
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
@@ -36,20 +38,20 @@ class AnalyticsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Your financial insights',
+                    l10n.yourFinancialInsights,
                     style: TextStyle(
                       fontSize: 14,
                       color: AppTheme.textSecondary(context),
                     ),
                   ),
                   const SizedBox(height: 24),
-                  _buildPeriodSelector(context),
+                  _buildPeriodSelector(context, l10n),
                   const SizedBox(height: 24),
-                  _buildSpendingOverview(context, provider),
+                  _buildSpendingOverview(context, provider, l10n),
                   const SizedBox(height: 24),
                   _buildCategoryBreakdown(context, provider, currency.symbol),
                   const SizedBox(height: 24),
-                  _buildIncomeVsExpense(context, provider, currency.symbol),
+                  _buildIncomeVsExpense(context, provider, currency.symbol, l10n),
                 ],
               ),
             );
@@ -59,7 +61,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPeriodSelector(BuildContext context) {
+  Widget _buildPeriodSelector(BuildContext context, AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -69,9 +71,9 @@ class AnalyticsScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _buildPeriodChip(context, 'Week', false),
-          _buildPeriodChip(context, 'Month', true),
-          _buildPeriodChip(context, 'Year', false),
+          _buildPeriodChip(context, l10n.week, false),
+          _buildPeriodChip(context, l10n.month, true),
+          _buildPeriodChip(context, l10n.year, false),
         ],
       ),
     );
@@ -99,8 +101,8 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSpendingOverview(BuildContext context, TransactionProvider provider) {
-    final data = _getWeeklySpending(provider);
+  Widget _buildSpendingOverview(BuildContext context, TransactionProvider provider, AppLocalizations l10n) {
+    final data = _getWeeklySpending(provider, l10n);
 
     return Container(
       width: double.infinity,
@@ -114,7 +116,7 @@ class AnalyticsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Spending Overview',
+            l10n.spendingOverview,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -128,9 +130,9 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  List<(String, double)> _getWeeklySpending(TransactionProvider provider) {
+  List<(String, double)> _getWeeklySpending(TransactionProvider provider, AppLocalizations l10n) {
     final now = DateTime.now();
-    final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final days = [l10n.monday, l10n.tuesday, l10n.wednesday, l10n.thursday, l10n.friday, l10n.saturday, l10n.sunday];
     final dailyTotals = List.filled(7, 0.0);
 
     for (final t in provider.expenseTransactions) {
@@ -195,7 +197,7 @@ class AnalyticsScreen extends StatelessWidget {
     final totalExpense = provider.totalExpense;
 
     if (spendingByCategory.isEmpty) {
-      return _buildEmptyCard(context, 'By Category');
+      return _buildEmptyCard(context, AppLocalizations.of(context).byCategory);
     }
 
     final categoryData = spendingByCategory.entries.map((e) {
@@ -216,7 +218,7 @@ class AnalyticsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'By Category',
+            AppLocalizations.of(context).byCategory,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -268,7 +270,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildIncomeVsExpense(BuildContext context, TransactionProvider provider, String symbol) {
+  Widget _buildIncomeVsExpense(BuildContext context, TransactionProvider provider, String symbol, AppLocalizations l10n) {
     final netSavings = provider.totalIncome - provider.totalExpense;
 
     return Container(
@@ -283,7 +285,7 @@ class AnalyticsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Income vs Expenses',
+            l10n.incomeVsExpenses,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -293,9 +295,9 @@ class AnalyticsScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Row(
             children: [
-              _buildStatCard(context, 'Income', '$symbol ${provider.totalIncome.toStringAsFixed(2)}', AppColors.income),
+              _buildStatCard(context, l10n.income, '$symbol ${provider.totalIncome.toStringAsFixed(2)}', AppColors.income),
               const SizedBox(width: 12),
-              _buildStatCard(context, 'Expenses', '$symbol ${provider.totalExpense.toStringAsFixed(2)}', AppColors.expense),
+              _buildStatCard(context, l10n.expenses, '$symbol ${provider.totalExpense.toStringAsFixed(2)}', AppColors.expense),
             ],
           ),
           const SizedBox(height: 16),
@@ -316,7 +318,7 @@ class AnalyticsScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Net Savings: $symbol ${netSavings.toStringAsFixed(2)}',
+                  l10n.netSavings('$symbol ${netSavings.toStringAsFixed(2)}'),
                   style: TextStyle(
                     color: netSavings >= 0 ? AppColors.income : AppColors.expense,
                     fontWeight: FontWeight.w600,
@@ -370,6 +372,7 @@ class AnalyticsScreen extends StatelessWidget {
   }
 
   Widget _buildEmptyCard(BuildContext context, String title) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -392,7 +395,7 @@ class AnalyticsScreen extends StatelessWidget {
           const SizedBox(height: 32),
           Center(
             child: Text(
-              'No data available',
+              l10n.noDataAvailable,
               style: TextStyle(
                 color: AppTheme.textTertiary(context),
                 fontSize: 14,

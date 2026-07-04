@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../services/auth_service.dart';
+import '../l10n/app_localizations.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -65,15 +66,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final authService = context.read<AuthService>();
       await authService.updateProfile(fullName: _nameController.text.trim());
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
-          _successMessage = 'Profile updated successfully';
+          _successMessage = l10n.profileUpdated;
           _isSaving = false;
         });
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
-          _errorMessage = 'Failed to update profile';
+          _errorMessage = l10n.failedToUpdateProfile;
           _isSaving = false;
         });
       }
@@ -82,6 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       appBar: AppBar(
@@ -92,7 +96,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Edit Profile',
+          l10n.editProfile,
           style: TextStyle(
             color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
@@ -123,7 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: Text(
                                 _nameController.text.isNotEmpty
                                     ? _nameController.text[0].toUpperCase()
-                                    : 'U',
+                                    : l10n.user[0],
                                 style: const TextStyle(
                                   color: Colors.black,
                                   fontSize: 40,
@@ -157,17 +161,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(height: 40),
                     _buildField(
-                      label: 'Full Name',
+                      label: l10n.fullName,
                       controller: _nameController,
                       icon: Icons.person_outline,
                       validator: (value) {
-                        if (value == null || value.isEmpty) return 'Name is required';
+                        if (value == null || value.isEmpty) return l10n.nameRequired;
                         return null;
                       },
                     ),
                     const SizedBox(height: 20),
                     _buildField(
-                      label: 'Email',
+                      label: l10n.email,
                       controller: _emailController,
                       icon: Icons.email_outlined,
                       readOnly: true,
@@ -235,9 +239,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   color: Colors.black,
                                 ),
                               )
-                            : const Text(
-                                'Save Changes',
-                                style: TextStyle(
+                            : Text(
+                                l10n.saveChanges,
+                                style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                 ),

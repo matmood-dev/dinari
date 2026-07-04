@@ -9,6 +9,7 @@ create table public.profiles (
   avatar_url text,
   currency text not null default 'BHD',
   theme_mode text not null default 'dark',
+  language text not null default 'en',
   created_at timestamptz not null default now()
 );
 

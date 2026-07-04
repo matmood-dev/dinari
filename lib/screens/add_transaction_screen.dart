@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/currency_provider.dart';
+import '../l10n/app_localizations.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -96,6 +97,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   @override
   Widget build(BuildContext context) {
     final currency = context.watch<CurrencyProvider>().symbol;
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       appBar: AppBar(
@@ -106,7 +108,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Add Transaction',
+          l10n.addTransaction,
           style: TextStyle(
             color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
@@ -156,7 +158,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Expense',
+                              l10n.expense,
                               style: TextStyle(
                                 color: _selectedType == TransactionType.expense
                                     ? Colors.white
@@ -197,7 +199,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Income',
+                              l10n.income,
                               style: TextStyle(
                                 color: _selectedType == TransactionType.income
                                     ? Colors.white
@@ -215,7 +217,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Amount',
+              l10n.amount,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -255,7 +257,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Title',
+              l10n.title,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -272,7 +274,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               child: TextField(
                 controller: _titleController,
                 decoration: InputDecoration(
-                  hintText: 'Enter title',
+                  hintText: l10n.enterTitle,
                   hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                   border: const OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -287,7 +289,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Category',
+              l10n.category,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -332,7 +334,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          category.name,
+                          _getCategoryName(category, l10n),
                           style: TextStyle(
                             color: isSelected
                                 ? category.color
@@ -350,7 +352,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Date',
+              l10n.date,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -388,7 +390,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Note (Optional)',
+              l10n.noteOptional,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -407,7 +409,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 controller: _noteController,
                 maxLines: 3,
                 decoration: InputDecoration(
-                  hintText: 'Add a note...',
+                  hintText: l10n.addNote,
                   hintStyle:
                       TextStyle(color: AppTheme.textTertiary(context)),
                   border: const OutlineInputBorder(
@@ -444,9 +446,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                           color: Colors.black,
                         ),
                       )
-                    : const Text(
-                        'Add Transaction',
-                        style: TextStyle(
+                    : Text(
+                        l10n.addTransaction,
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
                           color: Colors.black,
@@ -458,5 +460,32 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
         ),
       ),
     );
+  }
+
+  String _getCategoryName(TransactionCategory category, AppLocalizations l10n) {
+    switch (category) {
+      case TransactionCategory.salary:
+        return l10n.categorySalary;
+      case TransactionCategory.freelance:
+        return l10n.categoryFreelance;
+      case TransactionCategory.investment:
+        return l10n.categoryInvestment;
+      case TransactionCategory.food:
+        return l10n.categoryFood;
+      case TransactionCategory.transport:
+        return l10n.categoryTransport;
+      case TransactionCategory.shopping:
+        return l10n.categoryShopping;
+      case TransactionCategory.bills:
+        return l10n.categoryBills;
+      case TransactionCategory.entertainment:
+        return l10n.categoryEntertainment;
+      case TransactionCategory.health:
+        return l10n.categoryHealth;
+      case TransactionCategory.education:
+        return l10n.categoryEducation;
+      case TransactionCategory.other:
+        return l10n.categoryOther;
+    }
   }
 }

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../theme/theme_provider.dart';
 import '../providers/currency_provider.dart';
+import '../providers/locale_provider.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 import '../main.dart';
@@ -30,6 +31,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           context.read<ThemeProvider>().loadTheme();
           context.read<CurrencyProvider>().loadCurrency();
+          context.read<LocaleProvider>().loadLocale();
         });
       }
       return const HomeScreen();

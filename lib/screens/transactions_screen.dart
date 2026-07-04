@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import '../widgets/transaction_tile.dart';
+import '../l10n/app_localizations.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
@@ -31,13 +32,14 @@ class _TransactionsScreenState extends State<TransactionsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       appBar: AppBar(
         backgroundColor: AppTheme.background(context),
         elevation: 0,
         title: Text(
-          'Transactions',
+          l10n.transactions,
           style: TextStyle(
             color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
@@ -57,10 +59,10 @@ class _TransactionsScreenState extends State<TransactionsScreen>
           indicatorColor: AppColors.accent,
           labelColor: AppColors.accent,
           unselectedLabelColor: AppTheme.textTertiary(context),
-          tabs: const [
-            Tab(text: 'All'),
-            Tab(text: 'Income'),
-            Tab(text: 'Expenses'),
+          tabs: [
+            Tab(text: l10n.all),
+            Tab(text: l10n.income),
+            Tab(text: l10n.expenses),
           ],
         ),
       ),
@@ -90,6 +92,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
   }
 
   Widget _buildTransactionList(BuildContext context, List<Transaction> transactions) {
+    final l10n = AppLocalizations.of(context);
     if (transactions.isEmpty) {
       return Center(
         child: Column(
@@ -102,7 +105,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
             ),
             const SizedBox(height: 16),
             Text(
-              'No transactions yet',
+              l10n.noTransactionsYet,
               style: TextStyle(
                 fontSize: 18,
                 color: AppTheme.textTertiary(context),
@@ -124,6 +127,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
   }
 
   void _showFilterSheet() {
+    final l10n = AppLocalizations.of(context);
     showModalBottomSheet(
       context: context,
       backgroundColor: AppTheme.surface(context),
@@ -149,7 +153,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
               ),
               const SizedBox(height: 20),
               Text(
-                'Filter Transactions',
+                l10n.filterTransactions,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -171,7 +175,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                   child: const Icon(Icons.all_inclusive, color: AppColors.accent),
                 ),
                 title: Text(
-                  'All Transactions',
+                  l10n.allTransactions,
                   style: TextStyle(color: AppTheme.textPrimary(context)),
                 ),
                 trailing: _filterType == null
@@ -192,7 +196,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                   child: const Icon(Icons.arrow_downward, color: AppColors.income),
                 ),
                 title: Text(
-                  'Income Only',
+                  l10n.incomeOnly,
                   style: TextStyle(color: AppTheme.textPrimary(context)),
                 ),
                 trailing: _filterType == TransactionType.income
@@ -213,7 +217,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                   child: const Icon(Icons.arrow_upward, color: AppColors.expense),
                 ),
                 title: Text(
-                  'Expenses Only',
+                  l10n.expensesOnly,
                   style: TextStyle(color: AppTheme.textPrimary(context)),
                 ),
                 trailing: _filterType == TransactionType.expense

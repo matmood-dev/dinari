@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       appBar: AppBar(
@@ -16,7 +18,7 @@ class NotificationsScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Notifications',
+          l10n.notificationsTitle,
           style: TextStyle(
             color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
@@ -44,7 +46,7 @@ class NotificationsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               Text(
-                'Coming Soon',
+                l10n.comingSoonTitle,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -53,7 +55,7 @@ class NotificationsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'Push notifications for transaction alerts, budget reminders, and account updates are on the way.',
+                l10n.notificationsDescription,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
@@ -70,7 +72,7 @@ class NotificationsScreen extends StatelessWidget {
                   border: Border.all(color: AppTheme.border(context), width: 1),
                 ),
                 child: Text(
-                  'Stay tuned!',
+                  l10n.stayTuned,
                   style: TextStyle(
                     color: AppColors.accent,
                     fontWeight: FontWeight.w600,
