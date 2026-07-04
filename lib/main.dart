@@ -68,12 +68,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
+
     return Scaffold(
       body: Stack(
         children: [
           _screens[_currentIndex],
           Positioned(
-            bottom: 0,
+            bottom: bottomPadding + 8,
             left: 0,
             right: 0,
             child: FloatingNavBar(
@@ -82,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           Positioned(
-            bottom: 30,
+            bottom: bottomPadding + 38,
             right: 28,
             child: _buildAddButton(),
           ),
