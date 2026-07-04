@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'theme/app_theme.dart';
@@ -19,14 +18,15 @@ import 'screens/settings_screen.dart';
 import 'screens/auth_wrapper.dart';
 import 'widgets/floating_nav_bar.dart';
 
+const String supabaseUrl = 'https://bbgowivpxgihctyiytpm.supabase.co';
+const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJiZ293aXZweGdpaGN0eWl5dHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNjUxMjgsImV4cCI6MjA5ODc0MTEyOH0.ilBf-BVkzCqcz8VQwVshedc63tyUB7lp_1NeyHEhYM8';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await dotenv.load();
-
   await Supabase.initialize(
-    url: dotenv.env['SUPABASE_URL'] ?? '',
-    publishableKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
+    url: supabaseUrl,
+    publishableKey: supabaseAnonKey,
   );
 
   SystemChrome.setSystemUIOverlayStyle(

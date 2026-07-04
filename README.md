@@ -74,7 +74,6 @@ A modern, feature-rich personal finance app built with Flutter and Supabase. Tra
 | **State Management** | Provider |
 | **Backend** | Supabase (Auth, Database, Realtime) |
 | **Database** | PostgreSQL (via Supabase) |
-| **Environment** | flutter_dotenv |
 | **Sharing** | share_plus |
 | **Storage** | path_provider |
 | **Localization** | flutter_localizations + custom AppLocalizations |
@@ -101,19 +100,11 @@ A modern, feature-rich personal finance app built with Flutter and Supabase. Tra
    flutter pub get
    ```
 
-3. **Set up environment variables**
-
-   Create a `.env` file in the project root:
-   ```env
-   SUPABASE_URL=your_supabase_url
-   SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
-
-4. **Set up the database**
+3. **Set up the database**
 
    Run the SQL in `supabase_schema.sql` in your Supabase SQL Editor to create the required tables and policies.
 
-5. **Run the app**
+4. **Run the app**
    ```bash
    flutter run
    ```
