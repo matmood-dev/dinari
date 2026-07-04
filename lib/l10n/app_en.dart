@@ -39,6 +39,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTransactionsYet => 'No transactions yet';
   @override
   String get tapToAddFirst => 'Tap + to add your first transaction';
+  @override
+  String get transactionDeleted => 'Transaction deleted';
+  @override
+  String get deleteTransaction => 'Delete Transaction';
+  @override
+  String get deleteTransactionConfirm => 'Are you sure you want to delete this transaction?';
+  @override
+  String get cancel => 'Cancel';
+  @override
+  String get delete => 'Delete';
 
   @override
   String get welcomeBack => 'Welcome Back';

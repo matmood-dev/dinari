@@ -44,6 +44,11 @@ abstract class AppLocalizations {
   String get seeAll;
   String get noTransactionsYet;
   String get tapToAddFirst;
+  String get transactionDeleted;
+  String get deleteTransaction;
+  String get deleteTransactionConfirm;
+  String get cancel;
+  String get delete;
 
   String get welcomeBack;
   String get signInToAccount;

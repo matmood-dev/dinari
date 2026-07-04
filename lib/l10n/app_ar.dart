@@ -39,6 +39,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noTransactionsYet => 'لا توجد معاملات بعد';
   @override
   String get tapToAddFirst => 'اضغط + لإضافة أول معاملة';
+  @override
+  String get transactionDeleted => 'تم حذف المعاملة';
+  @override
+  String get deleteTransaction => 'حذف المعاملة';
+  @override
+  String get deleteTransactionConfirm => 'هل أنت متأكد أنك تريد حذف هذه المعاملة؟';
+  @override
+  String get cancel => 'إلغاء';
+  @override
+  String get delete => 'حذف';
 
   @override
   String get welcomeBack => 'مرحباً بعودتك';
