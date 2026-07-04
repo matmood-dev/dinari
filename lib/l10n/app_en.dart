@@ -194,6 +194,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exportData => 'Export Data';
   @override
+  String get exportFailed => 'Failed to export data. Please try again.';
+  @override
   String get downloadCsv => 'Download CSV';
   @override
   String get backup => 'Backup';

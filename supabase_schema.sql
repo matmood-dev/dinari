@@ -51,6 +51,30 @@ create trigger on_auth_user_created
 alter table public.profiles enable row level security;
 alter table public.transactions enable row level security;
 
+-- Backups table
+create table public.backups (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  data jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique(user_id)
+);
+
+alter table public.backups enable row level security;
+
+create policy "Users can view own backups"
+  on public.backups for select
+  using (auth.uid() = user_id);
+
+create policy "Users can insert own backups"
+  on public.backups for insert
+  with check (auth.uid() = user_id);
+
+create policy "Users can update own backups"
+  on public.backups for update
+  using (auth.uid() = user_id);
+
 -- Profiles: users can only read/update their own
 create policy "Users can view own profile"
   on public.profiles for select

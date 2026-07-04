@@ -124,6 +124,7 @@ abstract class AppLocalizations {
   String get arabic;
   String get data;
   String get exportData;
+  String get exportFailed;
   String get downloadCsv;
   String get backup;
   String get cloudBackup;

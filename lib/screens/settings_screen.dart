@@ -4,7 +4,9 @@ import '../theme/app_theme.dart';
 import '../theme/theme_provider.dart';
 import '../providers/currency_provider.dart';
 import '../providers/locale_provider.dart';
+import '../providers/transaction_provider.dart';
 import '../services/auth_service.dart';
+import '../services/backup_service.dart';
 import '../l10n/app_localizations.dart';
 import 'profile_screen.dart';
 import 'security_screen.dart';
@@ -19,11 +21,21 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   Map<String, dynamic>? _profile;
+  final BackupService _backupService = BackupService();
+  BackupInfo? _backupInfo;
 
   @override
   void initState() {
     super.initState();
     _loadProfile();
+    _loadBackupInfo();
+  }
+
+  Future<void> _loadBackupInfo() async {
+    try {
+      final info = await _backupService.getBackupInfo();
+      if (mounted) setState(() => _backupInfo = info);
+    } catch (_) {}
   }
 
   Future<void> _loadProfile() async {
@@ -164,12 +176,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               context,
               l10n.data,
               [
-                _buildSettingItem(
-                    context, Icons.download, l10n.exportData, l10n.downloadCsv),
-                _buildSettingItem(
-                    context, Icons.backup, l10n.backup, l10n.cloudBackup),
-                _buildSettingItem(context, Icons.restore, l10n.restore,
-                    l10n.restoreFromBackup),
+                _buildNavigableItem(
+                    context, Icons.download, l10n.exportData, l10n.downloadCsv,
+                    () => _handleExport(context)),
+                _buildNavigableItem(
+                    context, Icons.backup, l10n.backup,
+                    _backupInfo != null
+                        ? '${l10n.cloudBackup} (${_formatDate(_backupInfo!.lastBackup)})'
+                        : l10n.cloudBackup,
+                    () => _handleBackup(context)),
+                _buildNavigableItem(context, Icons.restore, l10n.restore,
+                    l10n.restoreFromBackup, () => _handleRestore(context)),
               ],
             ),
             const SizedBox(height: 16),
@@ -605,5 +622,96 @@ class _SettingsScreenState extends State<SettingsScreen> {
         inactiveTrackColor: AppTheme.border(context),
       ),
     );
+  }
+
+  String _formatDate(DateTime date) {
+    return '${date.day}/${date.month}/${date.year}';
+  }
+
+  Future<void> _handleExport(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final provider = context.read<TransactionProvider>();
+    if (provider.transactions.isEmpty) {
+      if (mounted && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.noTransactionsYet)),
+        );
+      }
+      return;
+    }
+    try {
+      await _backupService.exportToCsv(provider.transactions);
+    } catch (e) {
+      if (mounted && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.exportFailed)),
+        );
+      }
+    }
+  }
+
+  Future<void> _handleBackup(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final provider = context.read<TransactionProvider>();
+    try {
+      final date = await _backupService.backup(provider.transactions);
+      if (mounted && context.mounted) {
+        setState(() => _backupInfo = BackupInfo(lastBackup: date!));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${l10n.backup} ✓')),
+        );
+      }
+    } catch (e) {
+      if (mounted && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.errorOccurred)),
+        );
+      }
+    }
+  }
+
+  Future<void> _handleRestore(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppTheme.card(context),
+        title: Text(l10n.restore, style: TextStyle(color: AppTheme.textPrimary(context))),
+        content: Text(
+          l10n.restoreFromBackup,
+          style: TextStyle(color: AppTheme.textSecondary(context)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.off, style: TextStyle(color: AppTheme.textTertiary(context))),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.restore, style: const TextStyle(color: AppColors.accent)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted || !context.mounted) return;
+
+    try {
+      final transactions = await _backupService.restore();
+      await _backupService.clearTransactions();
+      await _backupService.insertTransactions(transactions);
+      if (!mounted || !context.mounted) return;
+      await context.read<TransactionProvider>().loadTransactions();
+      if (!mounted || !context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${l10n.restore} ✓')),
+      );
+    } catch (e) {
+      if (mounted && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.errorOccurred)),
+        );
+      }
+    }
   }
 }

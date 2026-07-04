@@ -194,6 +194,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get exportData => 'تصدير البيانات';
   @override
+  String get exportFailed => 'فشل تصدير البيانات. يرجى المحاولة مرة أخرى.';
+  @override
   String get downloadCsv => 'تحميل CSV';
   @override
   String get backup => 'النسخ الاحتياطي';
