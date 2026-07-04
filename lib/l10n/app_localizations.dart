@@ -66,6 +66,7 @@ abstract class AppLocalizations {
   String get fullName;
   String get enterFullName;
   String get nameRequired;
+  String get amountRequired;
   String get createPassword;
   String get confirmPassword;
   String get confirmPasswordHint;

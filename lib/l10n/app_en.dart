@@ -82,6 +82,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nameRequired => 'Name is required';
   @override
+  String get amountRequired => 'Amount is required';
+  @override
   String get createPassword => 'Create a password';
   @override
   String get confirmPassword => 'Confirm Password';

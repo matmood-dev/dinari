@@ -82,6 +82,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get nameRequired => 'الاسم مطلوب';
   @override
+  String get amountRequired => 'المبلغ مطلوب';
+  @override
   String get createPassword => 'إنشاء كلمة مرور';
   @override
   String get confirmPassword => 'تأكيد كلمة المرور';
