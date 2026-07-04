@@ -4,16 +4,27 @@ enum TransactionType { income, expense }
 
 enum TransactionCategory {
   salary,
+  bonuses,
   freelance,
-  investment,
+  businessProfits,
+  investmentIncome,
+  benefits,
+  governmentAssistance,
+  otherIncome,
+  housing,
+  telecom,
+  transportation,
   food,
-  transport,
-  shopping,
-  bills,
+  groceries,
+  healthWellness,
+  insurance,
+  debtPayments,
+  personalLifestyle,
   entertainment,
-  health,
-  education,
-  other,
+  familyDependents,
+  savingsInvestments,
+  giftsDonations,
+  miscellaneous,
 }
 
 extension TransactionCategoryExtension on TransactionCategory {
@@ -21,26 +32,48 @@ extension TransactionCategoryExtension on TransactionCategory {
     switch (this) {
       case TransactionCategory.salary:
         return 'Salary';
+      case TransactionCategory.bonuses:
+        return 'Bonuses';
       case TransactionCategory.freelance:
         return 'Freelance';
-      case TransactionCategory.investment:
-        return 'Investment';
+      case TransactionCategory.businessProfits:
+        return 'Business Profits';
+      case TransactionCategory.investmentIncome:
+        return 'Investment Income';
+      case TransactionCategory.benefits:
+        return 'Benefits';
+      case TransactionCategory.governmentAssistance:
+        return 'Government Assistance';
+      case TransactionCategory.otherIncome:
+        return 'Other Income';
+      case TransactionCategory.housing:
+        return 'Housing';
+      case TransactionCategory.telecom:
+        return 'Telecom';
+      case TransactionCategory.transportation:
+        return 'Transportation';
       case TransactionCategory.food:
         return 'Food';
-      case TransactionCategory.transport:
-        return 'Transport';
-      case TransactionCategory.shopping:
-        return 'Shopping';
-      case TransactionCategory.bills:
-        return 'Bills';
+      case TransactionCategory.groceries:
+        return 'Groceries';
+      case TransactionCategory.healthWellness:
+        return 'Health & Wellness';
+      case TransactionCategory.insurance:
+        return 'Insurance';
+      case TransactionCategory.debtPayments:
+        return 'Debt Payments';
+      case TransactionCategory.personalLifestyle:
+        return 'Personal & Lifestyle';
       case TransactionCategory.entertainment:
         return 'Entertainment';
-      case TransactionCategory.health:
-        return 'Health';
-      case TransactionCategory.education:
-        return 'Education';
-      case TransactionCategory.other:
-        return 'Other';
+      case TransactionCategory.familyDependents:
+        return 'Family & Dependents';
+      case TransactionCategory.savingsInvestments:
+        return 'Savings & Investments';
+      case TransactionCategory.giftsDonations:
+        return 'Gifts & Donations';
+      case TransactionCategory.miscellaneous:
+        return 'Miscellaneous';
     }
   }
 
@@ -48,25 +81,47 @@ extension TransactionCategoryExtension on TransactionCategory {
     switch (this) {
       case TransactionCategory.salary:
         return Icons.work;
+      case TransactionCategory.bonuses:
+        return Icons.card_giftcard;
       case TransactionCategory.freelance:
         return Icons.laptop;
-      case TransactionCategory.investment:
+      case TransactionCategory.businessProfits:
+        return Icons.store;
+      case TransactionCategory.investmentIncome:
         return Icons.trending_up;
+      case TransactionCategory.benefits:
+        return Icons.health_and_safety;
+      case TransactionCategory.governmentAssistance:
+        return Icons.account_balance;
+      case TransactionCategory.otherIncome:
+        return Icons.attach_money;
+      case TransactionCategory.housing:
+        return Icons.home;
+      case TransactionCategory.telecom:
+        return Icons.phone;
+      case TransactionCategory.transportation:
+        return Icons.directions_car;
       case TransactionCategory.food:
         return Icons.restaurant;
-      case TransactionCategory.transport:
-        return Icons.directions_car;
-      case TransactionCategory.shopping:
-        return Icons.shopping_bag;
-      case TransactionCategory.bills:
-        return Icons.receipt;
+      case TransactionCategory.groceries:
+        return Icons.shopping_cart;
+      case TransactionCategory.healthWellness:
+        return Icons.favorite;
+      case TransactionCategory.insurance:
+        return Icons.shield;
+      case TransactionCategory.debtPayments:
+        return Icons.credit_card;
+      case TransactionCategory.personalLifestyle:
+        return Icons.person;
       case TransactionCategory.entertainment:
         return Icons.movie;
-      case TransactionCategory.health:
-        return Icons.favorite;
-      case TransactionCategory.education:
-        return Icons.school;
-      case TransactionCategory.other:
+      case TransactionCategory.familyDependents:
+        return Icons.family_restroom;
+      case TransactionCategory.savingsInvestments:
+        return Icons.savings;
+      case TransactionCategory.giftsDonations:
+        return Icons.card_giftcard;
+      case TransactionCategory.miscellaneous:
         return Icons.more_horiz;
     }
   }
@@ -75,25 +130,47 @@ extension TransactionCategoryExtension on TransactionCategory {
     switch (this) {
       case TransactionCategory.salary:
         return const Color(0xFF4CAF50);
+      case TransactionCategory.bonuses:
+        return const Color(0xFF66BB6A);
       case TransactionCategory.freelance:
         return const Color(0xFF2196F3);
-      case TransactionCategory.investment:
+      case TransactionCategory.businessProfits:
+        return const Color(0xFF1565C0);
+      case TransactionCategory.investmentIncome:
         return const Color(0xFF9C27B0);
+      case TransactionCategory.benefits:
+        return const Color(0xFF26A69A);
+      case TransactionCategory.governmentAssistance:
+        return const Color(0xFF5C6BC0);
+      case TransactionCategory.otherIncome:
+        return const Color(0xFF78909C);
+      case TransactionCategory.housing:
+        return const Color(0xFF8D6E63);
+      case TransactionCategory.telecom:
+        return const Color(0xFF00ACC1);
+      case TransactionCategory.transportation:
+        return const Color(0xFF00BCD4);
       case TransactionCategory.food:
         return const Color(0xFFFF9800);
-      case TransactionCategory.transport:
-        return const Color(0xFF00BCD4);
-      case TransactionCategory.shopping:
-        return const Color(0xFFE91E63);
-      case TransactionCategory.bills:
-        return const Color(0xFFF44336);
+      case TransactionCategory.groceries:
+        return const Color(0xFFFFA726);
+      case TransactionCategory.healthWellness:
+        return const Color(0xFF66BB6A);
+      case TransactionCategory.insurance:
+        return const Color(0xFF42A5F5);
+      case TransactionCategory.debtPayments:
+        return const Color(0xFFEF5350);
+      case TransactionCategory.personalLifestyle:
+        return const Color(0xFFEC407A);
       case TransactionCategory.entertainment:
-        return const Color(0xFFFF5722);
-      case TransactionCategory.health:
-        return const Color(0xFF8BC34A);
-      case TransactionCategory.education:
-        return const Color(0xFF3F51B5);
-      case TransactionCategory.other:
+        return const Color(0xFFFF7043);
+      case TransactionCategory.familyDependents:
+        return const Color(0xFFAB47BC);
+      case TransactionCategory.savingsInvestments:
+        return const Color(0xFF26A69A);
+      case TransactionCategory.giftsDonations:
+        return const Color(0xFF8D6E63);
+      case TransactionCategory.miscellaneous:
         return const Color(0xFF607D8B);
     }
   }
@@ -101,7 +178,7 @@ extension TransactionCategoryExtension on TransactionCategory {
   static TransactionCategory fromString(String value) {
     return TransactionCategory.values.firstWhere(
       (e) => e.name == value,
-      orElse: () => TransactionCategory.other,
+      orElse: () => TransactionCategory.miscellaneous,
     );
   }
 }

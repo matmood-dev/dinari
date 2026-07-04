@@ -178,16 +178,27 @@ abstract class AppLocalizations {
   String get stayTuned;
 
   String get categorySalary;
+  String get categoryBonuses;
   String get categoryFreelance;
-  String get categoryInvestment;
+  String get categoryBusinessProfits;
+  String get categoryInvestmentIncome;
+  String get categoryBenefits;
+  String get categoryGovernmentAssistance;
+  String get categoryOtherIncome;
+  String get categoryHousing;
+  String get categoryTelecom;
+  String get categoryTransportation;
   String get categoryFood;
-  String get categoryTransport;
-  String get categoryShopping;
-  String get categoryBills;
+  String get categoryGroceries;
+  String get categoryHealthWellness;
+  String get categoryInsurance;
+  String get categoryDebtPayments;
+  String get categoryPersonalLifestyle;
   String get categoryEntertainment;
-  String get categoryHealth;
-  String get categoryEducation;
-  String get categoryOther;
+  String get categoryFamilyDependents;
+  String get categorySavingsInvestments;
+  String get categoryGiftsDonations;
+  String get categoryMiscellaneous;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

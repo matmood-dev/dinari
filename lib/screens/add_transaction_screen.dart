@@ -27,20 +27,30 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
   final List<TransactionCategory> _incomeCategories = [
     TransactionCategory.salary,
+    TransactionCategory.bonuses,
     TransactionCategory.freelance,
-    TransactionCategory.investment,
-    TransactionCategory.other,
+    TransactionCategory.businessProfits,
+    TransactionCategory.investmentIncome,
+    TransactionCategory.benefits,
+    TransactionCategory.governmentAssistance,
+    TransactionCategory.otherIncome,
   ];
 
   final List<TransactionCategory> _expenseCategories = [
+    TransactionCategory.housing,
+    TransactionCategory.telecom,
+    TransactionCategory.transportation,
     TransactionCategory.food,
-    TransactionCategory.transport,
-    TransactionCategory.shopping,
-    TransactionCategory.bills,
+    TransactionCategory.groceries,
+    TransactionCategory.healthWellness,
+    TransactionCategory.insurance,
+    TransactionCategory.debtPayments,
+    TransactionCategory.personalLifestyle,
     TransactionCategory.entertainment,
-    TransactionCategory.health,
-    TransactionCategory.education,
-    TransactionCategory.other,
+    TransactionCategory.familyDependents,
+    TransactionCategory.savingsInvestments,
+    TransactionCategory.giftsDonations,
+    TransactionCategory.miscellaneous,
   ];
 
   List<TransactionCategory> get _currentCategories =>
@@ -513,26 +523,48 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     switch (category) {
       case TransactionCategory.salary:
         return l10n.categorySalary;
+      case TransactionCategory.bonuses:
+        return l10n.categoryBonuses;
       case TransactionCategory.freelance:
         return l10n.categoryFreelance;
-      case TransactionCategory.investment:
-        return l10n.categoryInvestment;
+      case TransactionCategory.businessProfits:
+        return l10n.categoryBusinessProfits;
+      case TransactionCategory.investmentIncome:
+        return l10n.categoryInvestmentIncome;
+      case TransactionCategory.benefits:
+        return l10n.categoryBenefits;
+      case TransactionCategory.governmentAssistance:
+        return l10n.categoryGovernmentAssistance;
+      case TransactionCategory.otherIncome:
+        return l10n.categoryOtherIncome;
+      case TransactionCategory.housing:
+        return l10n.categoryHousing;
+      case TransactionCategory.telecom:
+        return l10n.categoryTelecom;
+      case TransactionCategory.transportation:
+        return l10n.categoryTransportation;
       case TransactionCategory.food:
         return l10n.categoryFood;
-      case TransactionCategory.transport:
-        return l10n.categoryTransport;
-      case TransactionCategory.shopping:
-        return l10n.categoryShopping;
-      case TransactionCategory.bills:
-        return l10n.categoryBills;
+      case TransactionCategory.groceries:
+        return l10n.categoryGroceries;
+      case TransactionCategory.healthWellness:
+        return l10n.categoryHealthWellness;
+      case TransactionCategory.insurance:
+        return l10n.categoryInsurance;
+      case TransactionCategory.debtPayments:
+        return l10n.categoryDebtPayments;
+      case TransactionCategory.personalLifestyle:
+        return l10n.categoryPersonalLifestyle;
       case TransactionCategory.entertainment:
         return l10n.categoryEntertainment;
-      case TransactionCategory.health:
-        return l10n.categoryHealth;
-      case TransactionCategory.education:
-        return l10n.categoryEducation;
-      case TransactionCategory.other:
-        return l10n.categoryOther;
+      case TransactionCategory.familyDependents:
+        return l10n.categoryFamilyDependents;
+      case TransactionCategory.savingsInvestments:
+        return l10n.categorySavingsInvestments;
+      case TransactionCategory.giftsDonations:
+        return l10n.categoryGiftsDonations;
+      case TransactionCategory.miscellaneous:
+        return l10n.categoryMiscellaneous;
     }
   }
 }

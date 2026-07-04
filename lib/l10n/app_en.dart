@@ -298,23 +298,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get categorySalary => 'Salary';
   @override
+  String get categoryBonuses => 'Bonuses';
+  @override
   String get categoryFreelance => 'Freelance';
   @override
-  String get categoryInvestment => 'Investment';
+  String get categoryBusinessProfits => 'Business Profits';
+  @override
+  String get categoryInvestmentIncome => 'Investment Income';
+  @override
+  String get categoryBenefits => 'Benefits';
+  @override
+  String get categoryGovernmentAssistance => 'Government Assistance';
+  @override
+  String get categoryOtherIncome => 'Other Income';
+  @override
+  String get categoryHousing => 'Housing';
+  @override
+  String get categoryTelecom => 'Telecom';
+  @override
+  String get categoryTransportation => 'Transportation';
   @override
   String get categoryFood => 'Food';
   @override
-  String get categoryTransport => 'Transport';
+  String get categoryGroceries => 'Groceries';
   @override
-  String get categoryShopping => 'Shopping';
+  String get categoryHealthWellness => 'Health & Wellness';
   @override
-  String get categoryBills => 'Bills';
+  String get categoryInsurance => 'Insurance';
+  @override
+  String get categoryDebtPayments => 'Debt Payments';
+  @override
+  String get categoryPersonalLifestyle => 'Personal & Lifestyle';
   @override
   String get categoryEntertainment => 'Entertainment';
   @override
-  String get categoryHealth => 'Health';
+  String get categoryFamilyDependents => 'Family & Dependents';
   @override
-  String get categoryEducation => 'Education';
+  String get categorySavingsInvestments => 'Savings & Investments';
   @override
-  String get categoryOther => 'Other';
+  String get categoryGiftsDonations => 'Gifts & Donations';
+  @override
+  String get categoryMiscellaneous => 'Miscellaneous';
 }

@@ -298,23 +298,45 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get categorySalary => 'الراتب';
   @override
+  String get categoryBonuses => 'المكافآت';
+  @override
   String get categoryFreelance => 'عمل حر';
   @override
-  String get categoryInvestment => 'استثمار';
+  String get categoryBusinessProfits => 'أرباح الأعمال';
   @override
-  String get categoryFood => 'طعام';
+  String get categoryInvestmentIncome => 'دخل الاستثمارات';
   @override
-  String get categoryTransport => 'نقل';
+  String get categoryBenefits => 'المزايا';
   @override
-  String get categoryShopping => 'تسوق';
+  String get categoryGovernmentAssistance => 'المساعدة الحكومية';
   @override
-  String get categoryBills => 'فواتير';
+  String get categoryOtherIncome => 'دخل آخر';
   @override
-  String get categoryEntertainment => 'ترفيه';
+  String get categoryHousing => 'السكن';
   @override
-  String get categoryHealth => 'صحة';
+  String get categoryTelecom => 'الاتصالات';
   @override
-  String get categoryEducation => 'تعليم';
+  String get categoryTransportation => 'المواصلات';
   @override
-  String get categoryOther => 'أخرى';
+  String get categoryFood => 'الطعام';
+  @override
+  String get categoryGroceries => 'البقالية';
+  @override
+  String get categoryHealthWellness => 'الصحة والعافية';
+  @override
+  String get categoryInsurance => 'التأمين';
+  @override
+  String get categoryDebtPayments => 'سداد الديون';
+  @override
+  String get categoryPersonalLifestyle => 'أسلوب الحياة الشخصي';
+  @override
+  String get categoryEntertainment => 'الترفيه';
+  @override
+  String get categoryFamilyDependents => 'الأسرة والمعالين';
+  @override
+  String get categorySavingsInvestments => 'التوفير والاستثمارات';
+  @override
+  String get categoryGiftsDonations => 'الهبات والتبرعات';
+  @override
+  String get categoryMiscellaneous => 'متنوع';
 }
