@@ -97,6 +97,13 @@ extension TransactionCategoryExtension on TransactionCategory {
         return const Color(0xFF607D8B);
     }
   }
+
+  static TransactionCategory fromString(String value) {
+    return TransactionCategory.values.firstWhere(
+      (e) => e.name == value,
+      orElse: () => TransactionCategory.other,
+    );
+  }
 }
 
 class Transaction {
@@ -117,4 +124,28 @@ class Transaction {
     required this.date,
     this.note,
   });
+
+  factory Transaction.fromJson(Map<String, dynamic> json) {
+    return Transaction(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      amount: (json['amount'] as num).toDouble(),
+      type: json['type'] == 'income' ? TransactionType.income : TransactionType.expense,
+      category: TransactionCategoryExtension.fromString(json['category'] as String),
+      date: DateTime.parse(json['date'] as String),
+      note: json['note'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'amount': amount,
+      'type': type == TransactionType.income ? 'income' : 'expense',
+      'category': category.name,
+      'date': date.toIso8601String(),
+      'note': note,
+    };
+  }
 }

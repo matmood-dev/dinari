@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../models/transaction.dart';
+import '../providers/transaction_provider.dart';
 import '../widgets/transaction_tile.dart';
 
 class TransactionsScreen extends StatefulWidget {
@@ -14,73 +16,6 @@ class _TransactionsScreenState extends State<TransactionsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   TransactionType? _filterType;
-
-  final List<Transaction> _transactions = [
-    Transaction(
-      id: '1',
-      title: 'Salary',
-      amount: 5000.00,
-      type: TransactionType.income,
-      category: TransactionCategory.salary,
-      date: DateTime.now().subtract(const Duration(days: 1)),
-    ),
-    Transaction(
-      id: '2',
-      title: 'Grocery Shopping',
-      amount: 156.50,
-      type: TransactionType.expense,
-      category: TransactionCategory.food,
-      date: DateTime.now().subtract(const Duration(days: 1)),
-    ),
-    Transaction(
-      id: '3',
-      title: 'Netflix Subscription',
-      amount: 15.99,
-      type: TransactionType.expense,
-      category: TransactionCategory.entertainment,
-      date: DateTime.now().subtract(const Duration(days: 2)),
-    ),
-    Transaction(
-      id: '4',
-      title: 'Freelance Project',
-      amount: 800.00,
-      type: TransactionType.income,
-      category: TransactionCategory.freelance,
-      date: DateTime.now().subtract(const Duration(days: 3)),
-    ),
-    Transaction(
-      id: '5',
-      title: 'Electric Bill',
-      amount: 89.00,
-      type: TransactionType.expense,
-      category: TransactionCategory.bills,
-      date: DateTime.now().subtract(const Duration(days: 4)),
-    ),
-    Transaction(
-      id: '6',
-      title: 'Uber Ride',
-      amount: 25.00,
-      type: TransactionType.expense,
-      category: TransactionCategory.transport,
-      date: DateTime.now().subtract(const Duration(days: 5)),
-    ),
-    Transaction(
-      id: '7',
-      title: 'Coffee Shop',
-      amount: 12.50,
-      type: TransactionType.expense,
-      category: TransactionCategory.food,
-      date: DateTime.now().subtract(const Duration(days: 5)),
-    ),
-    Transaction(
-      id: '8',
-      title: 'Gym Membership',
-      amount: 49.99,
-      type: TransactionType.expense,
-      category: TransactionCategory.health,
-      date: DateTime.now().subtract(const Duration(days: 6)),
-    ),
-  ];
 
   @override
   void initState() {
@@ -129,22 +64,32 @@ class _TransactionsScreenState extends State<TransactionsScreen>
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          _buildTransactionList(_transactions),
-          _buildTransactionList(
-            _transactions.where((t) => t.type == TransactionType.income).toList(),
-          ),
-          _buildTransactionList(
-            _transactions.where((t) => t.type == TransactionType.expense).toList(),
-          ),
-        ],
+      body: Consumer<TransactionProvider>(
+        builder: (context, provider, _) {
+          if (provider.isLoading) {
+            return Center(
+              child: CircularProgressIndicator(color: AppColors.accent),
+            );
+          }
+
+          final allTransactions = provider.transactions;
+          final incomeTransactions = provider.incomeTransactions;
+          final expenseTransactions = provider.expenseTransactions;
+
+          return TabBarView(
+            controller: _tabController,
+            children: [
+              _buildTransactionList(context, allTransactions),
+              _buildTransactionList(context, incomeTransactions),
+              _buildTransactionList(context, expenseTransactions),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Widget _buildTransactionList(List<Transaction> transactions) {
+  Widget _buildTransactionList(BuildContext context, List<Transaction> transactions) {
     if (transactions.isEmpty) {
       return Center(
         child: Column(

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
 import '../models/transaction.dart';
+import '../providers/transaction_provider.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -17,6 +19,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
   DateTime _selectedDate = DateTime.now();
+  bool _isLoading = false;
 
   final List<TransactionCategory> _incomeCategories = [
     TransactionCategory.salary,
@@ -63,6 +66,32 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     }
   }
 
+  Future<void> _handleSubmit() async {
+    if (_titleController.text.isEmpty || _amountController.text.isEmpty) return;
+
+    setState(() => _isLoading = true);
+
+    try {
+      final amount = double.tryParse(_amountController.text) ?? 0;
+      if (amount <= 0) return;
+
+      await context.read<TransactionProvider>().addTransaction(
+            title: _titleController.text.trim(),
+            amount: amount,
+            type: _selectedType,
+            category: _selectedCategory,
+            date: _selectedDate,
+            note: _noteController.text.trim().isEmpty
+                ? null
+                : _noteController.text.trim(),
+          );
+
+      if (mounted) Navigator.pop(context);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -93,10 +122,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               decoration: BoxDecoration(
                 color: AppTheme.surface(context),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppTheme.border(context),
-                  width: 1,
-                ),
+                border: Border.all(color: AppTheme.border(context), width: 1),
               ),
               child: Row(
                 children: [
@@ -200,10 +226,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               decoration: BoxDecoration(
                 color: AppTheme.surface(context),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppTheme.border(context),
-                  width: 1,
-                ),
+                border: Border.all(color: AppTheme.border(context), width: 1),
               ),
               child: TextField(
                 controller: _amountController,
@@ -224,9 +247,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   ),
                   border: InputBorder.none,
                   hintText: '0.00',
-                  hintStyle: TextStyle(
-                    color: AppTheme.textTertiary(context),
-                  ),
+                  hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
                 ),
               ),
             ),
@@ -244,10 +265,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               decoration: BoxDecoration(
                 color: AppTheme.surface(context),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppTheme.border(context),
-                  width: 1,
-                ),
+                border: Border.all(color: AppTheme.border(context), width: 1),
               ),
               child: TextField(
                 controller: _titleController,
@@ -260,10 +278,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   ),
                   filled: true,
                   fillColor: AppTheme.surface(context),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 14,
-                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
               ),
             ),
@@ -290,16 +306,15 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
+                        horizontal: 16, vertical: 10),
                     decoration: BoxDecoration(
                       color: isSelected
                           ? category.color.withValues(alpha: 0.2)
                           : AppTheme.surface(context),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: isSelected ? category.color : AppTheme.border(context),
+                        color:
+                            isSelected ? category.color : AppTheme.border(context),
                         width: isSelected ? 2 : 1,
                       ),
                     ),
@@ -309,15 +324,20 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                         Icon(
                           category.icon,
                           size: 18,
-                          color: isSelected ? category.color : AppTheme.textTertiary(context),
+                          color: isSelected
+                              ? category.color
+                              : AppTheme.textTertiary(context),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           category.name,
                           style: TextStyle(
-                            color: isSelected ? category.color : AppTheme.textSecondary(context),
-                            fontWeight:
-                                isSelected ? FontWeight.w600 : FontWeight.normal,
+                            color: isSelected
+                                ? category.color
+                                : AppTheme.textSecondary(context),
+                            fontWeight: isSelected
+                                ? FontWeight.w600
+                                : FontWeight.normal,
                           ),
                         ),
                       ],
@@ -343,17 +363,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 decoration: BoxDecoration(
                   color: AppTheme.surface(context),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppTheme.border(context),
-                    width: 1,
-                  ),
+                  border:
+                      Border.all(color: AppTheme.border(context), width: 1),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.calendar_today,
-                      color: AppColors.accent,
-                    ),
+                    const Icon(Icons.calendar_today, color: AppColors.accent),
                     const SizedBox(width: 12),
                     Text(
                       DateFormat('MMMM d, yyyy').format(_selectedDate),
@@ -363,10 +378,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                       ),
                     ),
                     const Spacer(),
-                    Icon(
-                      Icons.chevron_right,
-                      color: AppTheme.textTertiary(context),
-                    ),
+                    Icon(Icons.chevron_right,
+                        color: AppTheme.textTertiary(context)),
                   ],
                 ),
               ),
@@ -385,19 +398,19 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               decoration: BoxDecoration(
                 color: AppTheme.surface(context),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppTheme.border(context),
-                  width: 1,
-                ),
+                border:
+                    Border.all(color: AppTheme.border(context), width: 1),
               ),
               child: TextField(
                 controller: _noteController,
                 maxLines: 3,
                 decoration: InputDecoration(
                   hintText: 'Add a note...',
-                  hintStyle: TextStyle(color: AppTheme.textTertiary(context)),
+                  hintStyle:
+                      TextStyle(color: AppTheme.textTertiary(context)),
                   border: const OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                    borderRadius:
+                        BorderRadius.all(Radius.circular(12)),
                     borderSide: BorderSide.none,
                   ),
                   filled: true,
@@ -411,12 +424,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               width: double.infinity,
               height: 56,
               child: ElevatedButton(
-                onPressed: () {
-                  if (_titleController.text.isNotEmpty &&
-                      _amountController.text.isNotEmpty) {
-                    Navigator.pop(context);
-                  }
-                },
+                onPressed: _isLoading ? null : _handleSubmit,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.accent,
                   foregroundColor: Colors.black,
@@ -425,14 +433,23 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
-                  'Add Transaction',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
-                  ),
-                ),
+                child: _isLoading
+                    ? const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.black,
+                        ),
+                      )
+                    : const Text(
+                        'Add Transaction',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
               ),
             ),
           ],

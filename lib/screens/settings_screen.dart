@@ -2,14 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../theme/theme_provider.dart';
+import '../services/auth_service.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  Map<String, dynamic>? _profile;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    try {
+      final authService = context.read<AuthService>();
+      final profile = await authService.getProfile();
+      if (mounted) {
+        setState(() {
+        _profile = profile;
+      });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {});
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
+    final authService = context.watch<AuthService>();
     final isDark = themeProvider.isDark;
+
+    final userName = _profile?['full_name'] ?? 'User';
+    final userEmail = _profile?['email'] ?? authService.currentUser?.email ?? '';
 
     return Scaffold(
       backgroundColor: AppTheme.background(context),
@@ -49,10 +83,10 @@ class SettingsScreen extends StatelessWidget {
                       color: AppColors.accent,
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Center(
+                    child: Center(
                       child: Text(
-                        'M',
-                        style: TextStyle(
+                        userName.isNotEmpty ? userName[0].toUpperCase() : 'U',
+                        style: const TextStyle(
                           color: Colors.black,
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -66,7 +100,7 @@ class SettingsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Matt',
+                          userName,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -74,7 +108,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'matt@example.com',
+                          userEmail,
                           style: TextStyle(
                             color: AppTheme.textSecondary(context),
                           ),
@@ -94,9 +128,12 @@ class SettingsScreen extends StatelessWidget {
               context,
               'Account',
               [
-                _buildSettingItem(context, Icons.person_outline, 'Profile', 'Edit your profile'),
-                _buildSettingItem(context, Icons.lock_outline, 'Security', 'Change password'),
-                _buildSettingItem(context, Icons.notifications_outlined, 'Notifications', 'Manage alerts'),
+                _buildSettingItem(
+                    context, Icons.person_outline, 'Profile', 'Edit your profile'),
+                _buildSettingItem(
+                    context, Icons.lock_outline, 'Security', 'Change password'),
+                _buildSettingItem(context, Icons.notifications_outlined,
+                    'Notifications', 'Manage alerts'),
               ],
             ),
             const SizedBox(height: 16),
@@ -104,9 +141,11 @@ class SettingsScreen extends StatelessWidget {
               context,
               'Preferences',
               [
-                _buildSettingItem(context, Icons.attach_money, 'Currency', 'USD (\$)'),
+                _buildSettingItem(
+                    context, Icons.attach_money, 'Currency', 'USD (\$)'),
                 _buildDarkModeToggle(context, isDark, themeProvider),
-                _buildSettingItem(context, Icons.language, 'Language', 'English'),
+                _buildSettingItem(
+                    context, Icons.language, 'Language', 'English'),
               ],
             ),
             const SizedBox(height: 16),
@@ -114,9 +153,12 @@ class SettingsScreen extends StatelessWidget {
               context,
               'Data',
               [
-                _buildSettingItem(context, Icons.download, 'Export Data', 'Download CSV'),
-                _buildSettingItem(context, Icons.backup, 'Backup', 'Cloud backup'),
-                _buildSettingItem(context, Icons.restore, 'Restore', 'Restore from backup'),
+                _buildSettingItem(
+                    context, Icons.download, 'Export Data', 'Download CSV'),
+                _buildSettingItem(
+                    context, Icons.backup, 'Backup', 'Cloud backup'),
+                _buildSettingItem(context, Icons.restore, 'Restore',
+                    'Restore from backup'),
               ],
             ),
             const SizedBox(height: 16),
@@ -124,15 +166,20 @@ class SettingsScreen extends StatelessWidget {
               context,
               'About',
               [
-                _buildSettingItem(context, Icons.info_outline, 'About Dinari', 'Version 1.0.0'),
-                _buildSettingItem(context, Icons.star_outline, 'Rate App', 'Leave a review'),
-                _buildSettingItem(context, Icons.help_outline, 'Help & Support', 'Get help'),
+                _buildSettingItem(context, Icons.info_outline,
+                    'About Dinari', 'Version 1.0.0'),
+                _buildSettingItem(
+                    context, Icons.star_outline, 'Rate App', 'Leave a review'),
+                _buildSettingItem(
+                    context, Icons.help_outline, 'Help & Support', 'Get help'),
               ],
             ),
             const SizedBox(height: 24),
             Center(
               child: TextButton(
-                onPressed: () {},
+                onPressed: () async {
+                  await authService.signOut();
+                },
                 child: const Text(
                   'Sign Out',
                   style: TextStyle(
@@ -179,7 +226,8 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingItem(BuildContext context, IconData icon, String title, String subtitle) {
+  Widget _buildSettingItem(
+      BuildContext context, IconData icon, String title, String subtitle) {
     return ListTile(
       leading: Container(
         padding: const EdgeInsets.all(8),
@@ -210,7 +258,8 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDarkModeToggle(BuildContext context, bool isDark, ThemeProvider themeProvider) {
+  Widget _buildDarkModeToggle(
+      BuildContext context, bool isDark, ThemeProvider themeProvider) {
     return ListTile(
       leading: Container(
         padding: const EdgeInsets.all(8),
@@ -218,7 +267,8 @@ class SettingsScreen extends StatelessWidget {
           color: AppColors.accent.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: const Icon(Icons.dark_mode_outlined, color: AppColors.accent, size: 20),
+        child:
+            const Icon(Icons.dark_mode_outlined, color: AppColors.accent, size: 20),
       ),
       title: Text(
         'Dark Mode',
