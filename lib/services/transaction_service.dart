@@ -4,10 +4,13 @@ import '../models/transaction.dart';
 class TransactionService {
   final SupabaseClient _supabase = Supabase.instance.client;
 
+  String get _userId => _supabase.auth.currentUser!.id;
+
   Future<List<Transaction>> getTransactions() async {
     final response = await _supabase
         .from('transactions')
         .select()
+        .eq('user_id', _userId)
         .order('date', ascending: false);
 
     return (response as List)
@@ -26,6 +29,7 @@ class TransactionService {
     final response = await _supabase
         .from('transactions')
         .insert({
+          'user_id': _userId,
           'title': title,
           'amount': amount,
           'type': type == TransactionType.income ? 'income' : 'expense',
@@ -59,6 +63,7 @@ class TransactionService {
           'note': note,
         })
         .eq('id', id)
+        .eq('user_id', _userId)
         .select()
         .single();
 
@@ -66,6 +71,10 @@ class TransactionService {
   }
 
   Future<void> deleteTransaction(String id) async {
-    await _supabase.from('transactions').delete().eq('id', id);
+    await _supabase
+        .from('transactions')
+        .delete()
+        .eq('id', id)
+        .eq('user_id', _userId);
   }
 }
