@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../theme/theme_provider.dart';
+import '../providers/currency_provider.dart';
 import '../services/auth_service.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -26,8 +27,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final profile = await authService.getProfile();
       if (mounted) {
         setState(() {
-        _profile = profile;
-      });
+          _profile = profile;
+        });
+        context.read<CurrencyProvider>().loadCurrency();
       }
     } catch (e) {
       if (mounted) {
@@ -40,6 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
     final authService = context.watch<AuthService>();
+    final currencyProvider = context.watch<CurrencyProvider>();
     final isDark = themeProvider.isDark;
 
     final userName = _profile?['full_name'] ?? 'User';
@@ -141,8 +144,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               context,
               'Preferences',
               [
-                _buildSettingItem(
-                    context, Icons.attach_money, 'Currency', 'USD (\$)'),
+                _buildCurrencyPicker(context, currencyProvider),
                 _buildDarkModeToggle(context, isDark, themeProvider),
                 _buildSettingItem(
                     context, Icons.language, 'Language', 'English'),
@@ -255,6 +257,124 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Icons.chevron_right,
         color: AppTheme.textTertiary(context),
       ),
+    );
+  }
+
+  Widget _buildCurrencyPicker(BuildContext context, CurrencyProvider currencyProvider) {
+    return ListTile(
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.accent.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: const Icon(Icons.attach_money, color: AppColors.accent, size: 20),
+      ),
+      title: Text(
+        'Currency',
+        style: TextStyle(
+          fontWeight: FontWeight.w500,
+          color: AppTheme.textPrimary(context),
+        ),
+      ),
+      subtitle: Text(
+        '${currencyProvider.selectedCurrency.code} (${currencyProvider.selectedCurrency.symbol})',
+        style: TextStyle(
+          color: AppTheme.textTertiary(context),
+          fontSize: 12,
+        ),
+      ),
+      trailing: Icon(
+        Icons.chevron_right,
+        color: AppTheme.textTertiary(context),
+      ),
+      onTap: () {
+        showModalBottomSheet(
+          context: context,
+          backgroundColor: AppTheme.surface(context),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          builder: (context) {
+            return Container(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: AppTheme.textTertiary(context),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    'Select Currency',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textPrimary(context),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ...CurrencyProvider.availableCurrencies.map((currency) {
+                    final isSelected = currency.code == currencyProvider.selectedCurrency.code;
+                    return ListTile(
+                      leading: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.accent.withValues(alpha: 0.2)
+                              : AppTheme.card(context),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: isSelected ? AppColors.accent : AppTheme.border(context),
+                            width: 1,
+                          ),
+                        ),
+                        child: Text(
+                          currency.symbol,
+                          style: TextStyle(
+                            color: isSelected ? AppColors.accent : AppTheme.textPrimary(context),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      title: Text(
+                        currency.code,
+                        style: TextStyle(
+                          color: AppTheme.textPrimary(context),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        currency.name,
+                        style: TextStyle(
+                          color: AppTheme.textTertiary(context),
+                        ),
+                      ),
+                      trailing: isSelected
+                          ? const Icon(Icons.check_circle, color: AppColors.accent)
+                          : null,
+                      onTap: () {
+                        currencyProvider.setCurrency(currency);
+                        Navigator.pop(context);
+                      },
+                    );
+                  }),
+                  const SizedBox(height: 20),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 

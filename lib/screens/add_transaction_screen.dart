@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
+import '../providers/currency_provider.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -94,6 +95,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final currency = context.watch<CurrencyProvider>().symbol;
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       appBar: AppBar(
@@ -237,7 +239,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   color: AppTheme.textPrimary(context),
                 ),
                 decoration: InputDecoration(
-                  prefixText: '\$ ',
+                  prefixText: '$currency ',
                   prefixStyle: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,

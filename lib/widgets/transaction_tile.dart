@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
+import '../providers/currency_provider.dart';
 import '../models/transaction.dart';
 
 class TransactionTile extends StatelessWidget {
@@ -18,6 +20,7 @@ class TransactionTile extends StatelessWidget {
     final isIncome = transaction.type == TransactionType.income;
     final amountColor = isIncome ? AppColors.income : AppColors.expense;
     final amountPrefix = isIncome ? '+' : '-';
+    final currency = context.watch<CurrencyProvider>().symbol;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -61,7 +64,7 @@ class TransactionTile extends StatelessWidget {
           ),
         ),
         trailing: Text(
-          '$amountPrefix\$${transaction.amount.toStringAsFixed(2)}',
+          '$amountPrefix $currency ${transaction.amount.toStringAsFixed(2)}',
           style: TextStyle(
             color: amountColor,
             fontWeight: FontWeight.bold,

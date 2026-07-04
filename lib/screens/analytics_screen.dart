@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
+import '../providers/currency_provider.dart';
 
 class AnalyticsScreen extends StatelessWidget {
   const AnalyticsScreen({super.key});
@@ -12,8 +13,8 @@ class AnalyticsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
-        child: Consumer<TransactionProvider>(
-          builder: (context, provider, _) {
+        child: Consumer2<TransactionProvider, CurrencyProvider>(
+          builder: (context, provider, currency, _) {
             if (provider.isLoading) {
               return Center(
                 child: CircularProgressIndicator(color: AppColors.accent),
@@ -46,9 +47,9 @@ class AnalyticsScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   _buildSpendingOverview(context, provider),
                   const SizedBox(height: 24),
-                  _buildCategoryBreakdown(context, provider),
+                  _buildCategoryBreakdown(context, provider, currency.symbol),
                   const SizedBox(height: 24),
-                  _buildIncomeVsExpense(context, provider),
+                  _buildIncomeVsExpense(context, provider, currency.symbol),
                 ],
               ),
             );
@@ -159,14 +160,17 @@ class AnalyticsScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    height: 120 * (item.$2 > 0 ? item.$2 : 0.05),
-                    decoration: BoxDecoration(
-                      color: item.$2 > 0
-                          ? AppColors.accent.withValues(alpha: 0.8)
-                          : AppTheme.border(context),
-                      borderRadius: BorderRadius.circular(6),
+                  Flexible(
+                    child: Container(
+                      height: 100 * (item.$2 > 0 ? item.$2 : 0.05),
+                      decoration: BoxDecoration(
+                        color: item.$2 > 0
+                            ? AppColors.accent.withValues(alpha: 0.8)
+                            : AppTheme.border(context),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -186,7 +190,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCategoryBreakdown(BuildContext context, TransactionProvider provider) {
+  Widget _buildCategoryBreakdown(BuildContext context, TransactionProvider provider, String symbol) {
     final spendingByCategory = provider.spendingByCategory;
     final totalExpense = provider.totalExpense;
 
@@ -236,7 +240,7 @@ class AnalyticsScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '\$${cat.$2.toStringAsFixed(2)}',
+                        '$symbol ${cat.$2.toStringAsFixed(2)}',
                         style: TextStyle(
                           color: AppTheme.textPrimary(context),
                           fontWeight: FontWeight.w600,
@@ -264,7 +268,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildIncomeVsExpense(BuildContext context, TransactionProvider provider) {
+  Widget _buildIncomeVsExpense(BuildContext context, TransactionProvider provider, String symbol) {
     final netSavings = provider.totalIncome - provider.totalExpense;
 
     return Container(
@@ -289,9 +293,9 @@ class AnalyticsScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Row(
             children: [
-              _buildStatCard(context, 'Income', '\$${provider.totalIncome.toStringAsFixed(2)}', AppColors.income),
+              _buildStatCard(context, 'Income', '$symbol ${provider.totalIncome.toStringAsFixed(2)}', AppColors.income),
               const SizedBox(width: 12),
-              _buildStatCard(context, 'Expenses', '\$${provider.totalExpense.toStringAsFixed(2)}', AppColors.expense),
+              _buildStatCard(context, 'Expenses', '$symbol ${provider.totalExpense.toStringAsFixed(2)}', AppColors.expense),
             ],
           ),
           const SizedBox(height: 16),
@@ -312,7 +316,7 @@ class AnalyticsScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Net Savings: \$${netSavings.toStringAsFixed(2)}',
+                  'Net Savings: $symbol ${netSavings.toStringAsFixed(2)}',
                   style: TextStyle(
                     color: netSavings >= 0 ? AppColors.income : AppColors.expense,
                     fontWeight: FontWeight.w600,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
 import '../providers/transaction_provider.dart';
+import '../providers/currency_provider.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/transaction_tile.dart';
 
@@ -13,8 +14,8 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.background(context),
       body: SafeArea(
-        child: Consumer<TransactionProvider>(
-          builder: (context, provider, _) {
+        child: Consumer2<TransactionProvider, CurrencyProvider>(
+          builder: (context, provider, currency, _) {
             if (provider.isLoading) {
               return Center(
                 child: CircularProgressIndicator(color: AppColors.accent),
@@ -92,7 +93,7 @@ class DashboardScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '\$${provider.totalBalance.toStringAsFixed(2)}',
+                          '${currency.symbol} ${provider.totalBalance.toStringAsFixed(2)}',
                           style: TextStyle(
                             color: AppTheme.textPrimary(context),
                             fontSize: 36,
@@ -105,14 +106,14 @@ class DashboardScreen extends StatelessWidget {
                             _buildBalanceItem(
                               context,
                               'Income',
-                              '\$${provider.totalIncome.toStringAsFixed(2)}',
+                              '${currency.symbol} ${provider.totalIncome.toStringAsFixed(2)}',
                               Icons.arrow_downward,
                             ),
                             const SizedBox(width: 40),
                             _buildBalanceItem(
                               context,
                               'Expenses',
-                              '\$${provider.totalExpense.toStringAsFixed(2)}',
+                              '${currency.symbol} ${provider.totalExpense.toStringAsFixed(2)}',
                               Icons.arrow_upward,
                             ),
                           ],
@@ -126,7 +127,7 @@ class DashboardScreen extends StatelessWidget {
                       Expanded(
                         child: SummaryCard(
                           title: 'Income',
-                          amount: '\$${provider.totalIncome.toStringAsFixed(2)}',
+                          amount: '${currency.symbol} ${provider.totalIncome.toStringAsFixed(2)}',
                           icon: Icons.arrow_downward,
                           color: AppColors.income,
                         ),
@@ -135,7 +136,7 @@ class DashboardScreen extends StatelessWidget {
                       Expanded(
                         child: SummaryCard(
                           title: 'Expenses',
-                          amount: '\$${provider.totalExpense.toStringAsFixed(2)}',
+                          amount: '${currency.symbol} ${provider.totalExpense.toStringAsFixed(2)}',
                           icon: Icons.arrow_upward,
                           color: AppColors.expense,
                         ),

@@ -7,6 +7,7 @@ create table public.profiles (
   full_name text not null default '',
   email text not null default '',
   avatar_url text,
+  currency text not null default 'BHD',
   created_at timestamptz not null default now()
 );
 

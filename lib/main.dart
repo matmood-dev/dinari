@@ -7,6 +7,7 @@ import 'theme/app_theme.dart';
 import 'theme/theme_provider.dart';
 import 'services/auth_service.dart';
 import 'providers/transaction_provider.dart';
+import 'providers/currency_provider.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/transactions_screen.dart';
 import 'screens/analytics_screen.dart';
@@ -44,6 +45,7 @@ class DinariApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => AuthService()),
         ChangeNotifierProvider(create: (_) => TransactionProvider()),
+        ChangeNotifierProvider(create: (_) => CurrencyProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {
@@ -91,6 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<TransactionProvider>().loadTransactions();
+      context.read<CurrencyProvider>().loadCurrency();
     });
   }
 
