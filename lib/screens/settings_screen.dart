@@ -4,6 +4,9 @@ import '../theme/app_theme.dart';
 import '../theme/theme_provider.dart';
 import '../providers/currency_provider.dart';
 import '../services/auth_service.dart';
+import 'profile_screen.dart';
+import 'security_screen.dart';
+import 'notifications_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -131,12 +134,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
               context,
               'Account',
               [
-                _buildSettingItem(
-                    context, Icons.person_outline, 'Profile', 'Edit your profile'),
-                _buildSettingItem(
-                    context, Icons.lock_outline, 'Security', 'Change password'),
-                _buildSettingItem(context, Icons.notifications_outlined,
-                    'Notifications', 'Manage alerts'),
+                _buildNavigableItem(
+                    context, Icons.person_outline, 'Profile', 'Edit your profile',
+                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()))),
+                _buildNavigableItem(
+                    context, Icons.lock_outline, 'Security', 'Change password',
+                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SecurityScreen()))),
+                _buildNavigableItem(context, Icons.notifications_outlined,
+                    'Notifications', 'Coming soon',
+                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()))),
               ],
             ),
             const SizedBox(height: 16),
@@ -257,6 +263,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Icons.chevron_right,
         color: AppTheme.textTertiary(context),
       ),
+    );
+  }
+
+  Widget _buildNavigableItem(
+      BuildContext context, IconData icon, String title, String subtitle, VoidCallback onTap) {
+    return ListTile(
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.accent.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: AppColors.accent, size: 20),
+      ),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontWeight: FontWeight.w500,
+          color: AppTheme.textPrimary(context),
+        ),
+      ),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(
+          color: AppTheme.textTertiary(context),
+          fontSize: 12,
+        ),
+      ),
+      trailing: Icon(
+        Icons.chevron_right,
+        color: AppTheme.textTertiary(context),
+      ),
+      onTap: onTap,
     );
   }
 

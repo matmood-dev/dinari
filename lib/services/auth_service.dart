@@ -58,6 +58,21 @@ class AuthService extends ChangeNotifier {
     await _supabase.auth.resetPasswordForEmail(email);
   }
 
+  Future<UserResponse> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final email = currentUser?.email;
+    if (email == null) throw Exception('No user logged in');
+
+    await _supabase.auth.signInWithPassword(email: email, password: currentPassword);
+    final response = await _supabase.auth.updateUser(
+      UserAttributes(password: newPassword),
+    );
+    notifyListeners();
+    return response;
+  }
+
   Future<UserResponse> updateProfile({String? fullName, String? avatarUrl}) async {
     final updates = <String, dynamic>{};
     if (fullName != null) updates['full_name'] = fullName;
