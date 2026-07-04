@@ -97,21 +97,21 @@ class _TransactionsScreenState extends State<TransactionsScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppTheme.background(context),
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppTheme.background(context),
         elevation: 0,
-        title: const Text(
+        title: Text(
           'Transactions',
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
           ),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.filter_list, color: AppColors.textPrimary),
+            icon: Icon(Icons.filter_list, color: AppTheme.textPrimary(context)),
             onPressed: () {
               _showFilterSheet();
             },
@@ -121,7 +121,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
           controller: _tabController,
           indicatorColor: AppColors.accent,
           labelColor: AppColors.accent,
-          unselectedLabelColor: AppColors.textTertiary,
+          unselectedLabelColor: AppTheme.textTertiary(context),
           tabs: const [
             Tab(text: 'All'),
             Tab(text: 'Income'),
@@ -153,14 +153,14 @@ class _TransactionsScreenState extends State<TransactionsScreen>
             Icon(
               Icons.receipt_long,
               size: 64,
-              color: AppColors.textTertiary,
+              color: AppTheme.textTertiary(context),
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'No transactions yet',
               style: TextStyle(
                 fontSize: 18,
-                color: AppColors.textTertiary,
+                color: AppTheme.textTertiary(context),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -181,7 +181,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
   void _showFilterSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppTheme.surface(context),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -197,18 +197,18 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.textTertiary,
+                    color: AppTheme.textTertiary(context),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Filter Transactions',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: AppTheme.textPrimary(context),
                 ),
               ),
               const SizedBox(height: 20),
@@ -216,18 +216,18 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                 leading: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppColors.card,
+                    color: AppTheme.card(context),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: AppColors.border,
+                      color: AppTheme.border(context),
                       width: 1,
                     ),
                   ),
                   child: const Icon(Icons.all_inclusive, color: AppColors.accent),
                 ),
-                title: const Text(
+                title: Text(
                   'All Transactions',
-                  style: TextStyle(color: AppColors.textPrimary),
+                  style: TextStyle(color: AppTheme.textPrimary(context)),
                 ),
                 trailing: _filterType == null
                     ? const Icon(Icons.check, color: AppColors.accent)
@@ -246,9 +246,9 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                   ),
                   child: const Icon(Icons.arrow_downward, color: AppColors.income),
                 ),
-                title: const Text(
+                title: Text(
                   'Income Only',
-                  style: TextStyle(color: AppColors.textPrimary),
+                  style: TextStyle(color: AppTheme.textPrimary(context)),
                 ),
                 trailing: _filterType == TransactionType.income
                     ? const Icon(Icons.check, color: AppColors.income)
@@ -267,9 +267,9 @@ class _TransactionsScreenState extends State<TransactionsScreen>
                   ),
                   child: const Icon(Icons.arrow_upward, color: AppColors.expense),
                 ),
-                title: const Text(
+                title: Text(
                   'Expenses Only',
-                  style: TextStyle(color: AppColors.textPrimary),
+                  style: TextStyle(color: AppTheme.textPrimary(context)),
                 ),
                 trailing: _filterType == TransactionType.expense
                     ? const Icon(Icons.check, color: AppColors.expense)

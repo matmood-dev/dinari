@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
+import '../theme/theme_provider.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+    final isDark = themeProvider.isDark;
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppTheme.background(context),
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppTheme.background(context),
         elevation: 0,
-        title: const Text(
+        title: Text(
           'Settings',
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppTheme.textPrimary(context),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -28,10 +33,10 @@ class SettingsScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.card,
+                color: AppTheme.card(context),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: AppColors.border,
+                  color: AppTheme.border(context),
                   width: 1,
                 ),
               ),
@@ -56,7 +61,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -65,59 +70,63 @@ class SettingsScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.textPrimary,
+                            color: AppTheme.textPrimary(context),
                           ),
                         ),
                         Text(
                           'matt@example.com',
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppTheme.textSecondary(context),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.chevron_right,
-                    color: AppColors.textTertiary,
+                    color: AppTheme.textTertiary(context),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 24),
             _buildSection(
+              context,
               'Account',
               [
-                _buildSettingItem(Icons.person_outline, 'Profile', 'Edit your profile'),
-                _buildSettingItem(Icons.lock_outline, 'Security', 'Change password'),
-                _buildSettingItem(Icons.notifications_outlined, 'Notifications', 'Manage alerts'),
+                _buildSettingItem(context, Icons.person_outline, 'Profile', 'Edit your profile'),
+                _buildSettingItem(context, Icons.lock_outline, 'Security', 'Change password'),
+                _buildSettingItem(context, Icons.notifications_outlined, 'Notifications', 'Manage alerts'),
               ],
             ),
             const SizedBox(height: 16),
             _buildSection(
+              context,
               'Preferences',
               [
-                _buildSettingItem(Icons.attach_money, 'Currency', 'USD (\$)'),
-                _buildSettingItem(Icons.dark_mode_outlined, 'Dark Mode', 'On'),
-                _buildSettingItem(Icons.language, 'Language', 'English'),
+                _buildSettingItem(context, Icons.attach_money, 'Currency', 'USD (\$)'),
+                _buildDarkModeToggle(context, isDark, themeProvider),
+                _buildSettingItem(context, Icons.language, 'Language', 'English'),
               ],
             ),
             const SizedBox(height: 16),
             _buildSection(
+              context,
               'Data',
               [
-                _buildSettingItem(Icons.download, 'Export Data', 'Download CSV'),
-                _buildSettingItem(Icons.backup, 'Backup', 'Cloud backup'),
-                _buildSettingItem(Icons.restore, 'Restore', 'Restore from backup'),
+                _buildSettingItem(context, Icons.download, 'Export Data', 'Download CSV'),
+                _buildSettingItem(context, Icons.backup, 'Backup', 'Cloud backup'),
+                _buildSettingItem(context, Icons.restore, 'Restore', 'Restore from backup'),
               ],
             ),
             const SizedBox(height: 16),
             _buildSection(
+              context,
               'About',
               [
-                _buildSettingItem(Icons.info_outline, 'About Dinari', 'Version 1.0.0'),
-                _buildSettingItem(Icons.star_outline, 'Rate App', 'Leave a review'),
-                _buildSettingItem(Icons.help_outline, 'Help & Support', 'Get help'),
+                _buildSettingItem(context, Icons.info_outline, 'About Dinari', 'Version 1.0.0'),
+                _buildSettingItem(context, Icons.star_outline, 'Rate App', 'Leave a review'),
+                _buildSettingItem(context, Icons.help_outline, 'Help & Support', 'Get help'),
               ],
             ),
             const SizedBox(height: 24),
@@ -140,13 +149,13 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSection(String title, List<Widget> items) {
+  Widget _buildSection(BuildContext context, String title, List<Widget> items) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppTheme.card(context),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: AppColors.border,
+          color: AppTheme.border(context),
           width: 1,
         ),
       ),
@@ -157,10 +166,10 @@ class SettingsScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textTertiary,
+                color: AppTheme.textTertiary(context),
               ),
             ),
           ),
@@ -170,7 +179,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingItem(IconData icon, String title, String subtitle) {
+  Widget _buildSettingItem(BuildContext context, IconData icon, String title, String subtitle) {
     return ListTile(
       leading: Container(
         padding: const EdgeInsets.all(8),
@@ -182,21 +191,56 @@ class SettingsScreen extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           fontWeight: FontWeight.w500,
-          color: AppColors.textPrimary,
+          color: AppTheme.textPrimary(context),
         ),
       ),
       subtitle: Text(
         subtitle,
-        style: const TextStyle(
-          color: AppColors.textTertiary,
+        style: TextStyle(
+          color: AppTheme.textTertiary(context),
           fontSize: 12,
         ),
       ),
-      trailing: const Icon(
+      trailing: Icon(
         Icons.chevron_right,
-        color: AppColors.textTertiary,
+        color: AppTheme.textTertiary(context),
+      ),
+    );
+  }
+
+  Widget _buildDarkModeToggle(BuildContext context, bool isDark, ThemeProvider themeProvider) {
+    return ListTile(
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.accent.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: const Icon(Icons.dark_mode_outlined, color: AppColors.accent, size: 20),
+      ),
+      title: Text(
+        'Dark Mode',
+        style: TextStyle(
+          fontWeight: FontWeight.w500,
+          color: AppTheme.textPrimary(context),
+        ),
+      ),
+      subtitle: Text(
+        isDark ? 'On' : 'Off',
+        style: TextStyle(
+          color: AppTheme.textTertiary(context),
+          fontSize: 12,
+        ),
+      ),
+      trailing: Switch(
+        value: isDark,
+        onChanged: (_) => themeProvider.toggleTheme(),
+        activeThumbColor: AppColors.accent,
+        activeTrackColor: AppColors.accent.withValues(alpha: 0.3),
+        inactiveThumbColor: AppTheme.textTertiary(context),
+        inactiveTrackColor: AppTheme.border(context),
       ),
     );
   }

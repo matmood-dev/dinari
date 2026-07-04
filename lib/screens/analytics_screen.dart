@@ -7,37 +7,37 @@ class AnalyticsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppTheme.background(context),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Analytics',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: AppTheme.textPrimary(context),
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Your financial insights',
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.textSecondary,
+                  color: AppTheme.textSecondary(context),
                 ),
               ),
               const SizedBox(height: 24),
-              _buildPeriodSelector(),
+              _buildPeriodSelector(context),
               const SizedBox(height: 24),
-              _buildSpendingOverview(),
+              _buildSpendingOverview(context),
               const SizedBox(height: 24),
-              _buildCategoryBreakdown(),
+              _buildCategoryBreakdown(context),
               const SizedBox(height: 24),
-              _buildIncomeVsExpense(),
+              _buildIncomeVsExpense(context),
             ],
           ),
         ),
@@ -45,25 +45,25 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPeriodSelector() {
+  Widget _buildPeriodSelector(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppTheme.surface(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border, width: 1),
+        border: Border.all(color: AppTheme.border(context), width: 1),
       ),
       child: Row(
         children: [
-          _buildPeriodChip('Week', false),
-          _buildPeriodChip('Month', true),
-          _buildPeriodChip('Year', false),
+          _buildPeriodChip(context, 'Week', false),
+          _buildPeriodChip(context, 'Month', true),
+          _buildPeriodChip(context, 'Year', false),
         ],
       ),
     );
   }
 
-  Widget _buildPeriodChip(String label, bool isSelected) {
+  Widget _buildPeriodChip(BuildContext context, String label, bool isSelected) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -75,7 +75,7 @@ class AnalyticsScreen extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: isSelected ? Colors.black : AppColors.textSecondary,
+              color: isSelected ? Colors.black : AppTheme.textSecondary(context),
               fontWeight: FontWeight.w600,
               fontSize: 14,
             ),
@@ -85,34 +85,34 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSpendingOverview() {
+  Widget _buildSpendingOverview(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppTheme.card(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border, width: 1),
+        border: Border.all(color: AppTheme.border(context), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Spending Overview',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: AppTheme.textPrimary(context),
             ),
           ),
           const SizedBox(height: 20),
-          _buildBarChart(),
+          _buildBarChart(context),
         ],
       ),
     );
   }
 
-  Widget _buildBarChart() {
+  Widget _buildBarChart(BuildContext context) {
     final data = [
       ('Mon', 0.4),
       ('Tue', 0.7),
@@ -144,8 +144,8 @@ class AnalyticsScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     item.$1,
-                    style: const TextStyle(
-                      color: AppColors.textTertiary,
+                    style: TextStyle(
+                      color: AppTheme.textTertiary(context),
                       fontSize: 12,
                     ),
                   ),
@@ -158,7 +158,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCategoryBreakdown() {
+  Widget _buildCategoryBreakdown(BuildContext context) {
     final categories = [
       ('Food & Dining', 450.00, 0.35, AppColors.expense),
       ('Transport', 200.00, 0.15, const Color(0xFF00BCD4)),
@@ -171,19 +171,19 @@ class AnalyticsScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppTheme.card(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border, width: 1),
+        border: Border.all(color: AppTheme.border(context), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'By Category',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: AppTheme.textPrimary(context),
             ),
           ),
           const SizedBox(height: 16),
@@ -197,15 +197,15 @@ class AnalyticsScreen extends StatelessWidget {
                     children: [
                       Text(
                         cat.$1,
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
+                        style: TextStyle(
+                          color: AppTheme.textSecondary(context),
                           fontSize: 14,
                         ),
                       ),
                       Text(
                         '\$${cat.$2.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: AppTheme.textPrimary(context),
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
                         ),
@@ -217,7 +217,7 @@ class AnalyticsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                     child: LinearProgressIndicator(
                       value: cat.$3,
-                      backgroundColor: AppColors.border,
+                      backgroundColor: AppTheme.border(context),
                       valueColor: AlwaysStoppedAnimation(cat.$4),
                       minHeight: 6,
                     ),
@@ -231,32 +231,32 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildIncomeVsExpense() {
+  Widget _buildIncomeVsExpense(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppTheme.card(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border, width: 1),
+        border: Border.all(color: AppTheme.border(context), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Income vs Expenses',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: AppTheme.textPrimary(context),
             ),
           ),
           const SizedBox(height: 20),
           Row(
             children: [
-              _buildStatCard('Income', '\$5,800.00', AppColors.income),
+              _buildStatCard(context, 'Income', '\$5,800.00', AppColors.income),
               const SizedBox(width: 12),
-              _buildStatCard('Expenses', '\$1,280.00', AppColors.expense),
+              _buildStatCard(context, 'Expenses', '\$1,280.00', AppColors.expense),
             ],
           ),
           const SizedBox(height: 16),
@@ -288,7 +288,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(String label, String amount, Color color) {
+  Widget _buildStatCard(BuildContext context, String label, String amount, Color color) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(16),

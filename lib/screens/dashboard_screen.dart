@@ -76,7 +76,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppTheme.background(context),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
@@ -91,18 +91,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Text(
                         'Good ${_getGreeting()}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
-                          color: AppColors.textSecondary,
+                          color: AppTheme.textSecondary(context),
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Dinari',
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: AppTheme.textPrimary(context),
                         ),
                       ),
                     ],
@@ -110,16 +110,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppTheme.surface(context),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppColors.border,
+                        color: AppTheme.border(context),
                         width: 1,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.notifications_outlined,
-                      color: AppColors.textPrimary,
+                      color: AppTheme.textPrimary(context),
                       size: 24,
                     ),
                   ),
@@ -130,28 +130,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: AppColors.card,
+                  color: AppTheme.card(context),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: AppColors.border,
+                    color: AppTheme.border(context),
                     width: 1,
                   ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Total Balance',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppTheme.textSecondary(context),
                         fontSize: 14,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       '\$${_totalBalance.toStringAsFixed(2)}',
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: AppTheme.textPrimary(context),
                         fontSize: 36,
                         fontWeight: FontWeight.bold,
                       ),
@@ -160,12 +160,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Row(
                       children: [
                         _buildBalanceItem(
+                          context,
                           'Income',
                           '\$${_totalIncome.toStringAsFixed(2)}',
                           Icons.arrow_downward,
                         ),
                         const SizedBox(width: 40),
                         _buildBalanceItem(
+                          context,
                           'Expenses',
                           '\$${_totalExpense.toStringAsFixed(2)}',
                           Icons.arrow_upward,
@@ -201,12 +203,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Recent Transactions',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppTheme.textPrimary(context),
                     ),
                   ),
                   TextButton(
@@ -231,22 +233,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _buildBalanceItem(String label, String amount, IconData icon) {
+  Widget _buildBalanceItem(BuildContext context, String label, String amount, IconData icon) {
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppTheme.surface(context),
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: AppColors.border,
+              color: AppTheme.border(context),
               width: 1,
             ),
           ),
           child: Icon(
             icon,
-            color: AppColors.textPrimary,
+            color: AppTheme.textPrimary(context),
             size: 16,
           ),
         ),
@@ -256,15 +258,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             Text(
               label,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
+              style: TextStyle(
+                color: AppTheme.textSecondary(context),
                 fontSize: 12,
               ),
             ),
             Text(
               amount,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: AppTheme.textPrimary(context),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),

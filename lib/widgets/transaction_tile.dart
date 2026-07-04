@@ -23,10 +23,10 @@ class TransactionTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppTheme.card(context),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: AppColors.border,
+          color: AppTheme.border(context),
           width: 1,
         ),
       ),
@@ -47,16 +47,16 @@ class TransactionTile extends StatelessWidget {
         ),
         title: Text(
           transaction.title,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 16,
-            color: AppColors.textPrimary,
+            color: AppTheme.textPrimary(context),
           ),
         ),
         subtitle: Text(
           '${transaction.category.name} • ${DateFormat('MMM d, yyyy').format(transaction.date)}',
-          style: const TextStyle(
-            color: AppColors.textTertiary,
+          style: TextStyle(
+            color: AppTheme.textTertiary(context),
             fontSize: 12,
           ),
         ),
