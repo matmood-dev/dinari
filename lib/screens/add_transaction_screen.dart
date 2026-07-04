@@ -289,7 +289,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                     ),
                     child: TextField(
                       controller: _amountController,
-                      keyboardType: TextInputType.number,
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
